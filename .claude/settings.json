@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Reminder (project rule): if this request is to make an artifact or file (not a 3D-print or CAD file), invoke the apple-design skill first.'"
+          }
+        ]
+      }
+    ]
+  }
+}
