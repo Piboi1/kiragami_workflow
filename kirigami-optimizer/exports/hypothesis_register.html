@@ -82,6 +82,26 @@ h2.sec{font-size:clamp(1.5rem,3.4vw,1.875rem);font-weight:700;line-height:1.15}
 .out{margin-top:4px;color:var(--fg2);max-width:46rem}
 .foot{color:var(--fg2);font-size:.9375rem;padding-top:8px;max-width:46rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{
+  @page{size:Letter;margin:0.6in 0.6in 0.7in}
+  html{font-size:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::before{display:none}
+  .bar,.nav,.cnt{display:none !important}
+  .masthead{padding-block:0 12px}
+  main{padding-bottom:0}
+  .wrap{padding-left:0;padding-right:0;max-width:none}
+  .logwrap{padding-top:18px;gap:0}
+  .theme{margin-bottom:22px}
+  .theme header,.item{break-inside:avoid}
+  .theme header{break-after:avoid}
+  body{background:#fff}
+  .card{padding:18px;border:1px solid var(--line);background:#fff}
+  .item{padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:12px}
+  .items{gap:7px}
+  .item h3{margin-top:7px}
+  .theme header{margin-bottom:10px}
+  .foot{margin-top:6px}
+}
 </style>
 </head>
 <body>
