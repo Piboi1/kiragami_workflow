@@ -519,3 +519,22 @@ Uniform overlap 9, 10, 11, 12 and 13 deg (28 rings, 4 cuts; 13 deg added now, al
 ## 35. Addendum: is "max overlap minus min overlap = 0" (uniform overlap) the criterion? (team question, before the final tests)
 
 No. Indoor chutes in25/in40/in78/ov12/ov18/ov26 (in10 excluded; weighted fits): time = 1.295 - 0.0150 x outer overlap fits better (chi2 9.7 on 4 dof) than time = 1.234 - 0.0137 x range (chi2 18.2). With both, outer overlap -0.0115 +- 0.0064 s per deg and range -0.0034 +- 0.0059 s per deg: range adds nothing significant (outer overlap and range are collinear in these chutes). Clean comparison at fixed outer overlap 7.8 deg: uniform (range 0) 1.194 s vs range 5.3 deg 1.164 s, +0.030 s, about 1.3 standard errors: a hint, not a result. A uniform chute can be bad at any level (uniform 14 deg predicted about 1.02 s; a uniform chute at 1 deg would not open), so the criterion is the overlap level (about 2.5 to 9 deg on all rings), not the range. The planned uniform 9-13 deg drops discriminate: if range 0 were the cause of good performance they would all stay near the plateau (about 1.19 s); if level matters they fall from about 1.20 to 1.06 s.
+
+## 36. Addendum: indoor drops of the uniform chutes (`data/drop_tests_uniform_session.csv`)
+
+Indoor, 13 ft timed segment, uniform overlap on the 0057 layout (28 rings, 4 cuts). Control in78 3 trials, the others 5. Pooled per-trial sd 0.032 s (22 dof), so each chute mean has a standard error of 0.014 s (control 0.019 s). The 45 deg chute and its stretch height were not part of this data.
+
+| chute | trials | mean (s) | predicted (s) | observed - predicted | speed (m/s) | Cd equivalent |
+|---|---|---|---|---|---|---|
+| in78 (control) | 3 | 1.177 | 1.19 | -0.013 | 3.37 | 0.71 |
+| uni 9 | 5 | 1.172 | 1.20 | -0.028 | 3.38 | 0.70 |
+| uni 10 | 5 | 1.144 | 1.17 | -0.026 | 3.46 | 0.67 |
+| uni 11 | 5 | 1.108 | 1.13 | -0.022 | 3.58 | 0.63 |
+| uni 12 | 5 | 1.110 | 1.09 | +0.020 | 3.57 | 0.63 |
+| uni 13 | 5 | 1.128 | 1.06 | +0.068 | 3.51 | 0.65 |
+
+- **9 deg is as good as 7.8 deg**: 1.172 vs 1.177 s, difference -0.005 +- 0.024 s. Going below 9 deg buys nothing measurable (7.8 to 9 deg slope -0.004 +- 0.021 s per deg), which agrees with the earlier plateau at 2.5 to 7.8 deg. The plateau now reaches 9 deg.
+- **Above 9 deg the time falls, then stops falling.** 10 deg is 0.028 +- 0.020 s below 9 deg (1.4 standard errors, not separable), 11 deg is 0.064 +- 0.020 s below (3.1 standard errors, real). 11, 12 and 13 deg are level (1.108, 1.110, 1.128 s; slope +0.010 +- 0.009 s per deg), so the straight line of section 30 (predicted 1.06 s at 13 deg) was too steep: observed 13 deg is 0.068 s above it (4.7 standard errors).
+- **A straight line through all six chutes** has slope -0.0128 +- 0.0038 s per deg (expected -0.038). A flat-then-falling hinge fits no better than the line (RSS 0.0298 vs 0.0297); with three levels at 11 to 13 deg the data are better described as a step: 7.8 to 9 deg about 1.174 s, 11 to 13 deg about 1.115 s, 10 deg between.
+- **Consequences.** The 19 to 21 deg paper-like cutoff for uniform overlap (section 30) rested on the straight line and should be treated as lower-confidence: the uniform chutes at 13 deg are 0.25 s above the paper-like reference (0.876 s), not close to it. The earlier outer-overlap result (12 deg outer, inner 4 to 7.8, 1.122 s) matches the uniform 12 deg chute (1.110 s), so one outer overlap level gives about the same time whatever the inner overlap. The Cd equivalents here drop from 0.71 to 0.63, about 11%.
+- **Recommendation supported by the data:** 9 deg is the largest uniform overlap that still performs like the plateau, which is the sense in which it is the reasonable choice; 7.8 deg is no better. A choice between 9 and 10 deg needs more trials (difference 1.4 standard errors). The data do not say whether more stretch itself helps, because no stretch heights were measured.

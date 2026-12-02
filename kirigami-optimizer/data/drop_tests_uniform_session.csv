@@ -1,0 +1,7 @@
+chute,overlap range (deg),color,trial1_s,trial2_s,trial3_s,trial4_s,trial5_s,testers,note
+design_0057_in78,7.8-7.8,green,1.18,1.17,1.18,,,"RB, AS, CW",control; indoor 13 ft timed segment
+design_0057_uni09,9-9,white,1.22,1.14,1.2,1.18,1.12,"RB, AS, CW",indoor 13 ft timed segment
+design_0057_uni10,10-10,brown,1.11,1.15,1.11,1.16,1.19,"RB, AS, CW",indoor 13 ft timed segment
+design_0057_uni11,11-11,black,1.11,1.09,1.11,1.08,1.15,"RB, AS, CW",indoor 13 ft timed segment
+design_0057_uni12,12-12,blue,1.07,1.13,1.11,1.11,1.13,"RB, AS, CW",indoor 13 ft timed segment
+design_0057_uni13,13-13,yellow,1.07,1.13,1.18,1.13,1.13,"RB, AS, CW",indoor 13 ft timed segment
