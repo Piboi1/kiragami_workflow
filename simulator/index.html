@@ -1,0 +1,340 @@
+<meta charset="utf-8">
+<title>Kirigami Drop Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering tool for a kirigami parachute project
+   IDEA a test-lab datasheet: the drop tower, the cut sheet and the numbers on one page
+   PICTURE the live 3D canopy falling past a metre ruler, ribbons twisting open
+   COLOUR white / night ground, black ink, cobalt #1240e0 lead, pale #eef2ff zones, red-orange warning
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT laptop: 3D view left (2/3), controls right; bands below. phone: title, view, controls, stats */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ecf8);--mute:light-dark(#566078,#97a1bb);
+--rule:light-dark(#dde3f2,#222a40);--zone:light-dark(#eef2ff,#121a30);--acc:light-dark(#1240e0,#6f8fff);
+--strip:#1240e0;--ghost:light-dark(#a8b3cc,#4b5675);--warn:light-dark(#e2441c,#ff7a50);--heat0:light-dark(#eef2ff,#121a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--heat0:#121a30}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+h3{font-size:17px;margin-bottom:6px}
+p{margin:0 0 10px}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(24px,3.5vw,48px);border-top:1px solid var(--rule)}
+.wrap{max-width:1400px;margin:0 auto}
+.lead{color:var(--mute);max-width:72ch}
+header.strip{background:var(--strip);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(30px,4vw,46px)}
+header p{margin:4px 0 0;opacity:.88;max-width:62ch}
+.hero-fig{display:flex;gap:22px;flex-wrap:wrap}
+.hero-fig div{display:flex;flex-direction:column}
+.hero-fig b{font:600 clamp(26px,3vw,38px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.hero-fig span{font-size:13px;opacity:.85}
+#calibLine{font-size:13px;opacity:.85}
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding-block:20px}
+.viewbox{position:relative;border:1px solid var(--rule);background:var(--zone);height:min(72svh,700px);min-height:420px;touch-action:none;cursor:grab}
+.viewbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{z-index:1;position:absolute;left:12px;top:12px;display:grid;grid-template-columns:repeat(3,auto);gap:6px 18px;background:color-mix(in srgb,var(--bg) 86%,transparent);border:1px solid var(--rule);padding:8px 12px;pointer-events:none;font-variant-numeric:tabular-nums}
+.hud div{display:flex;flex-direction:column}
+.hud b{font:600 19px/1.1 "Space Grotesk",sans-serif}
+.hud span{font-size:12px;color:var(--mute)}
+.playbar{z-index:1;position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.playbar .sp{margin-left:auto;display:flex;gap:4px}
+button,.btn{font:600 14px Inter,sans-serif;border:1px solid var(--acc);background:var(--bg);color:var(--acc);padding:9px 14px;min-height:40px;cursor:pointer;border-radius:3px}
+button.pri{background:var(--acc);color:#fff}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);color:#fff}
+button.mini{min-height:32px;padding:4px 10px;font-size:13px}
+button:disabled{opacity:.4;cursor:default}
+select,input[type=number],input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);padding:7px 8px;border-radius:3px;min-height:38px}
+.panel{border:1px solid var(--rule);background:var(--bg);padding:14px}
+.side{display:flex;flex-direction:column;gap:14px}
+.side h3{display:flex;justify-content:space-between;align-items:center}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin:6px 0 2px;font-size:14px}
+.ctl output{font-variant-numeric:tabular-nums;font-weight:600}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--acc);height:26px}
+.ctl-l{color:var(--mute)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row label{font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:20px}
+.stat{background:var(--bg);padding:12px 14px;display:flex;flex-direction:column}
+.stat b{font:600 24px/1.15 "Space Grotesk",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat small{color:var(--mute);font-size:13px}
+.stat[data-warn="1"] b{color:var(--warn)}
+.stat.key{background:var(--zone)}
+.warnbox{border:1px solid var(--warn);color:var(--warn);padding:10px 12px;margin-top:10px}
+/* charts */
+.charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.chart h3{font-size:15px}
+.chart canvas,.fig canvas{width:100%;height:190px;display:block}
+.key-line{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-right:14px}
+.key-line i{display:inline-block;width:18px;height:3px;background:var(--acc)}
+.key-line i.g{background:var(--ghost)}
+/* pattern */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+#pattern{width:100%;max-width:560px;aspect-ratio:1;display:block;margin:0 auto}
+.pat-sheet{fill:var(--zone);stroke:var(--ink);stroke-width:.03}
+.pat-rim{fill:none;stroke:var(--rule);stroke-width:.02;stroke-dasharray:.08 .08}
+.pat-cut{fill:none;stroke:var(--acc);stroke-width:.028;stroke-linecap:round}
+.pat-hi{fill:none;stroke:var(--warn);stroke-width:.05}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:14px 0}
+.kv div{background:var(--bg);padding:10px 12px}
+.kv b{display:block;font:600 22px/1.1 "Space Grotesk",sans-serif}
+.kv small{color:var(--mute);font-size:13px}
+#patTip{min-height:3em;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute)}
+/* explorer */
+.ex{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.exfig{position:relative}
+#explorer{width:100%;height:min(440px,70vw);display:block;cursor:crosshair}
+.axl{font-size:13px;color:var(--mute)}
+.ramp{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:6px}
+.ramp i{flex:0 0 120px;height:10px;background:linear-gradient(90deg,var(--heat0),var(--acc));border:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:6px 8px;white-space:nowrap}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end;margin-top:12px}
+.formgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.err{color:var(--warn);font-size:14px;min-height:1.4em}
+.model{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.model p,.model li{font-size:14.5px}
+.model ul{padding-left:18px;margin:0}
+code{font-size:13px;background:var(--zone);padding:1px 4px;border-radius:2px}
+footer{color:var(--mute);font-size:13px}
+@media (max-width:1100px){.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.model{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.sim{grid-template-columns:1fr}.two,.ex{grid-template-columns:1fr}.viewbox{height:min(62svh,560px)}}
+@media (max-width:600px){.charts{grid-template-columns:1fr 1fr;gap:10px}.chart canvas{height:150px}.model{grid-template-columns:1fr}.hud{grid-template-columns:repeat(3,auto);gap:4px 12px}.hud b{font-size:16px}
+table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<header class="strip gut">
+  <div class="wrap">
+    <div>
+      <h1>Kirigami Drop Lab</h1>
+      <p>Cut a sheet, hang a payload, drop it. Geometry is the exact generator math; the flight model is fitted to your Run 11 CFD, hang test and 24-10 drop.</p>
+      <div id="calibLine"></div>
+    </div>
+    <div class="hero-fig">
+      <div><b id="heroTime">–</b><span>to fall <span id="heroH"></span> m</span></div>
+      <div><b id="heroV">–</b><span>terminal speed, m/s</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="gut" id="sim">
+  <div class="wrap sim">
+    <div>
+      <div class="viewbox" id="view" aria-label="3D view of the falling parachute. Drag to orbit, scroll to zoom.">
+        <div class="hud">
+          <div><b id="hud_t">0.00</b><span>time (s)</span></div>
+          <div><b id="hud_y">–</b><span>height (m)</span></div>
+          <div><b id="hud_v">–</b><span>speed (m/s)</span></div>
+          <div><b id="hud_d">–</b><span>cone depth (in)</span></div>
+          <div><b id="hud_cd">–</b><span>real Cd</span></div>
+          <div><b id="hud_psi">–</b><span>tilt (°)</span></div>
+        </div>
+        <div class="playbar">
+          <button class="pri" id="playBtn">Drop it</button>
+          <button id="restartBtn">Restart</button>
+          <select id="colorMode" aria-label="Canopy colouring"><option value="paper">Paper</option><option value="stress">Ligament stress</option></select>
+          <div class="sp" role="group" aria-label="Playback speed">
+            <button class="mini" data-speed="0.1" aria-pressed="false">0.1×</button>
+            <button class="mini" data-speed="0.25" aria-pressed="false">¼×</button>
+            <button class="mini" data-speed="1" aria-pressed="true">1×</button>
+          </div>
+        </div>
+      </div>
+      <div class="warnbox" id="infeasible" hidden>This pattern can't be built: the first ring's ribbons are wider than its radius, so they would cross the centre. Raise the inner radius or add rings.</div>
+      <div class="stats">
+        <div class="stat key"><b id="st_v">–</b><small>terminal speed, m/s</small></div>
+        <div class="stat key"><b id="st_t">–</b><small>descent time, s</small></div>
+        <div class="stat key"><b id="st_cd">–</b><small>real Cd (flexible)</small></div>
+        <div class="stat"><b id="st_cdr">–</b><small>rigid Cd (CFD-style)</small></div>
+        <div class="stat"><b id="st_depth">–</b><small>flight depth, in (hang <span id="st_hang"></span>)</small></div>
+        <div class="stat"><b id="st_phi">–</b><small>pores opened, % area</small></div>
+        <div class="stat"><b id="st_sf">–</b><small>tear safety factor</small></div>
+        <div class="stat"><b id="st_stab">–</b><small>stability · cone <span id="st_alpha"></span>° half-angle</small></div>
+        <div class="stat"><b id="st_uz">–</b><small>SimScale inlet Uz, m/s</small></div>
+        <div class="stat"><b id="st_mass">–</b><small>total mass, g</small></div>
+        <div class="stat"><b id="st_drift">–</b><small>drift at landing, m</small></div>
+        <div class="stat"><b id="st_rho">–</b><small>air density, kg/m³</small></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel">
+        <h3>Design <span class="note" id="st_desc"></span></h3>
+        <div class="row"><label for="preset">Preset</label>
+          <select id="preset"><option value="run11">Run 11 (CFD baseline)</option><option value="drop2410">24-10 (drop test)</option><option value="gendefault">Generator default</option><option value="custom">Custom</option></select></div>
+        <div id="designCtl"></div>
+        <p class="note">Overlapping rings clamped by the generator: <b id="st_clamp">0</b></p>
+      </div>
+      <div class="panel">
+        <h3>Flight <button class="mini" id="resetFlight">Reset</button></h3>
+        <div class="row"><label for="release">Release</label>
+          <select id="release"><option value="hang">Held by the rim (hanging shape)</option><option value="flat">Flat sheet</option></select></div>
+        <div id="flightCtl"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="band gut">
+  <div class="wrap">
+    <h2>The drop, second by second</h2>
+    <p class="lead">The canopy starts in its hanging shape, accelerates, then settles as drag stretches the lattice and its pores open. <span class="key-line"><i></i>this design</span><span class="key-line" id="ghostKey" hidden><i class="g"></i>previous: <span id="ghostLabel"></span></span></p>
+    <div class="charts">
+      <div class="chart"><h3>Height (m)</h3><canvas id="ch_y"></canvas></div>
+      <div class="chart"><h3>Speed (m/s)</h3><canvas id="ch_v"></canvas></div>
+      <div class="chart"><h3>Cone depth (in)</h3><canvas id="ch_D"></canvas></div>
+      <div class="chart"><h3>Real Cd</h3><canvas id="ch_cd"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gut">
+  <div class="wrap two">
+    <div>
+      <svg id="pattern" role="img" aria-label="Flat cut pattern"></svg>
+      <div id="patTip">Hover a ring for its numbers.</div>
+    </div>
+    <div>
+      <h2>Cut sheet</h2>
+      <p class="lead">Same arcs, angles and clamping rules as <code>generator/pattern.py</code>, so the DXF is ready for the laser cutter or the CFD pipeline.</p>
+      <div class="kv">
+        <div><b id="pat_n">–</b><small>cuts</small></div>
+        <div><b id="pat_len">–</b><small>total cut length, in</small></div>
+        <div><b id="pat_cap">–</b><small>centre cap radius, in</small></div>
+        <div><b id="pat_max">–</b><small>max stretch depth, in</small></div>
+      </div>
+      <div class="row">
+        <button data-export="dxf">DXF</button><button class="mini" data-copy="dxf">Copy</button>
+        <button data-export="json">Report JSON</button>
+        <button data-export="stl">Deployed STL</button>
+        <button data-export="csv">Drop CSV</button>
+      </div>
+      <p class="note" id="exportNote">The STL is the current shape, in inches, Z up: good for a quick look in Onshape.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band gut">
+  <div class="wrap ex">
+    <div class="exfig">
+      <div class="row" style="margin-bottom:8px">
+        <label for="exX">Across</label><select id="exX"></select>
+        <label for="exY">Up</label><select id="exY"></select>
+        <label for="exM">Colour</label><select id="exM"></select>
+      </div>
+      <canvas id="explorer"></canvas>
+      <div class="row" style="justify-content:space-between"><span class="axl">↑ <span id="exYl"></span> · → <span id="exXl"></span></span>
+        <span class="ramp"><span id="exLo"></span><i></i><span id="exHi"></span></span></div>
+      <p class="note" id="exHover">Hover a cell.</p>
+    </div>
+    <div>
+      <h2>Design explorer</h2>
+      <p class="lead" id="exNote"></p>
+      <h3 style="margin-top:18px">Ask the model for candidates</h3>
+      <p class="note">Searches the same five-parameter space as <code>config.SEARCH_SPACE</code>. Use the winners as smart starting points for the SimScale optimizer or the next print.</p>
+      <div class="formgrid">
+        <label>Goal<select id="optObj"><option value="slow">Slowest real descent</option><option value="cfd">Highest rigid (CFD) Cd</option></select></label>
+        <label>Min safety factor<input type="number" id="optSF" value="1.5" min="0" max="10" step="0.1"></label>
+        <label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="optStable" checked> Stable only</label>
+        <button class="pri" id="optBtn">Search 2,500 designs</button>
+      </div>
+      <div class="scroll" id="optTable" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gut">
+  <div class="wrap two">
+    <div>
+      <h2>Is your drop tower tall enough?</h2>
+      <p class="lead">Short drops are mostly acceleration, so different designs land almost together. This shows how far apart this design and a reference land, against what a camera can resolve.</p>
+      <div class="row"><label for="plRef">Compare with</label><select id="plRef"></select>
+        <label for="plFps">Camera</label><select id="plFps"><option value="30">30 fps</option><option value="60" selected>60 fps</option><option value="120">120 fps</option><option value="240">240 fps</option></select></div>
+      <div class="fig"><canvas id="planner"></canvas></div>
+      <p id="plText"></p>
+    </div>
+    <div>
+      <h2>Repeat it many times</h2>
+      <p class="lead">Real drops scatter: paper creases differ, release tilt varies, air moves. Each dot is one simulated drop with those wobbles, using your wind and gust settings.</p>
+      <div class="row"><label for="mcN">Drops</label><select id="mcN"><option>30</option><option selected>60</option><option>150</option></select>
+        <label for="mcJit">Build variation ±%</label><input type="number" id="mcJit" value="8" min="0" max="40" style="width:80px">
+        <button class="pri" id="mcBtn">Run</button></div>
+      <div class="fig"><canvas id="mc"></canvas></div>
+      <p id="mcText"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band gut" style="background:var(--zone)">
+  <div class="wrap">
+    <h2>Calibrate against your own drops</h2>
+    <p class="lead">Each real drop you log here tightens the model. The fit adjusts η, the gap between a perfect rigid canopy and real fluttering paper, to match your measured times. Tests are saved in this browser.</p>
+    <p id="fitLine"></p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Test</th><th>Design</th><th>Payload</th><th>Drop</th><th>Measured</th><th>Model</th><th>v terminal</th><th>Cd measured</th><th></th></tr></thead><tbody id="testRows"></tbody></table></div>
+    <form id="addTest" class="formgrid">
+      <label>Name<input type="text" id="tName" placeholder="e.g. 30-16 hallway"></label>
+      <label>Payload (g)<input type="number" id="tPay" value="20" step="0.1" min="0.1"></label>
+      <label>Drop height (m)<input type="number" id="tH" value="4.937" step="0.001" min="0.1"></label>
+      <label>Fall time (s)<input type="number" id="tT" value="1.3" step="0.001" min="0.01"></label>
+      <button type="submit">Add with current design</button>
+      <button type="button" class="pri" id="refit">Refit model</button>
+      <button type="button" id="resetTests">Reset to 24-10 only</button>
+    </form>
+    <p class="err" id="tErr"></p>
+  </div>
+</section>
+
+<section class="band gut">
+  <div class="wrap">
+    <h2>How the model works</h2>
+    <div class="model">
+      <div>
+        <h3>1. Lattice stiffness</h3>
+        <p>Between neighbouring rings, each ribbon segment is a paper beam fixed at two bridges: <code>k = E·b·t³/l³</code>, with <code>2 × cuts</code> of them per layer. Large stretches stiffen with a tangent law, capped at the ligament length. Nominal paper (E ≈ 3.5 GPa, 75 gsm ≈ 0.094 mm) already predicts Run 11's 10.62 in hang depth to within 15%; the fit factor is <b id="mStiff"></b>.</p>
+      </div>
+      <div>
+        <h3>2. Flight shape and pores</h3>
+        <p>In flight, pressure spreads the load, so a ring at radius r carries <code>W_payload·(1 − r²/R²)</code>, not the full hang load. Flight depth is about half the hang depth. Stretched ribbons twist by <code>asin(δ/l)</code>, opening pores, and drag falls as <code>(1 − porosity)^1.5</code>.</p>
+      </div>
+      <div>
+        <h3>3. Drag and the reality gap</h3>
+        <p>Rigid Cd is pinned to SimScale Run 11 (1.083 for the 10.62 in cone) and rises slightly toward a flat disc's 1.17 for shallower cones. The real canopy flutters and folds, so <code>Cd_real = η·Cd_rigid·(1−φ)^1.5</code>, with η fitted to the 24-10 drop. It comes out at a Cd of 0.307, matching <code>velocity/estimator.py</code>.</p>
+      </div>
+      <div>
+        <h3>4. Flight dynamics</h3>
+        <p>Vertical: <code>m·dv/dt = m·g − ½ρv²·Cd·A</code>, with A = 74.95 in² (scaled with diameter) and ρ from altitude and temperature. The cone depth "breathes" as a damped oscillator toward its load equilibrium. Wind gusts are an Ornstein-Uhlenbeck process.</p>
+      </div>
+      <div>
+        <h3>5. Stability and tearing</h3>
+        <p>Deep cones keep their centre of pressure above the payload and self-right. Past an ~82° half-angle they act like a flat plate and tumble. Ligament stress is bending plus tension, against about 45 MPa for copy paper.</p>
+      </div>
+      <div>
+        <h3>What to trust</h3>
+        <ul>
+          <li>Geometry and DXF: exact.</li>
+          <li>Hang depth trends: physics-based, one-point calibrated.</li>
+          <li>Absolute speed: fitted to one drop. Add more drops above and refit.</li>
+          <li>Stability threshold and pore law: textbook-level estimates, not measured on your canopies.</li>
+        </ul>
+      </div>
+    </div>
+    <footer style="margin-top:24px">Runs entirely in your browser. Source: <code>simulator/</code> in the kiragami_workflow repo.</footer>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="physics.js"></script>
+<script src="app.js"></script>
