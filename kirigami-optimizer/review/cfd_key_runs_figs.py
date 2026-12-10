@@ -9,7 +9,7 @@ plt.rcParams.update({"font.family":"DejaVu Sans","text.color":FG,"axes.labelcolo
     "axes.edgecolor":LINE,"axes.facecolor":SURF,"figure.facecolor":BG,"savefig.facecolor":BG,"font.size":11})
 story=[
  ("design_0057","Best real chute","Fell slowest in the drop tests (1.34 s). 28 rings, 4 cuts, overlap 7.8 / 1.3 deg."),
- ("design_0049","Close second, outlier","Drop tests 1.33 s. Highest Cd of the fine-mesh runs and it repeated (0.739 with other solver start-up)."),
+ ("design_0049","Close second, outlier","Drop tests 1.33 s. Highest Cd of the fine-mesh designs, and the repeat run (0066) agreed (0.739 with other solver start-up)."),
  ("design_0065","Worst real chute","Fell fastest in the drop tests (0.95 s). CFD put it last of the three tested and second lowest of all runs, but only 0.003 above 0055."),
  ("design_0023","Looked best: mesh error","Top Cd on the coarse mesh (0.786). Same shape on the fine mesh (0044) gave 0.711."),
  ("design_0044","0023 on the fine mesh","The fine-mesh repeat of 0023. The 9.6% drop is the mesh, not the geometry."),
