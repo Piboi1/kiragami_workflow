@@ -1,0 +1,86 @@
+order,timestamp_utc,design,outcome,Cd,solver settings
+1,2026-10-19T19:51:42+00:00,design_0001,earlier session,,
+2,2026-10-19T19:59:23+00:00,design_0001,earlier session,,
+3,2026-10-19T22:37:20+00:00,design_0001,earlier session,,
+4,2026-10-19T22:51:32+00:00,design_0001,earlier session,,
+5,2026-10-20T23:54:17+00:00,design_0001,earlier session,,
+6,2026-10-21T00:06:32+00:00,design_0002,earlier session,,
+7,2026-10-21T20:01:58+00:00,design_0003,earlier session,,
+8,2026-10-21T20:11:59+00:00,design_0004,earlier session,,
+9,2026-10-21T20:20:59+00:00,design_0005,earlier session,,
+10,2026-10-22T00:06:26+00:00,design_0001,refused (over the CPU cap),,fineness 4.5; 500 it; default numerics
+11,2026-10-22T01:30:19+00:00,design_0002,valid,0.732699,fineness 4.5; 500 it; default numerics
+12,2026-10-27T03:11:29+00:00,design_0003,mesh failed,,fineness 4.5; 500 it; default numerics
+13,2026-10-27T03:14:47+00:00,design_0004,mesh failed,,fineness 4.5; 500 it; default numerics
+14,2026-10-27T03:31:21+00:00,design_0005,valid,0.781199,fineness 4.5; 500 it; default numerics
+15,2026-10-27T03:33:40+00:00,design_0006,mesh failed,,fineness 4.5; 500 it; default numerics
+16,2026-10-27T13:44:26+00:00,design_0007,solver diverged,,fineness 4.5; 500 it; default numerics
+17,2026-10-27T14:00:57+00:00,design_0008,solver diverged,,fineness 4.5; 500 it; default numerics
+18,2026-10-27T14:18:06+00:00,design_0009,valid,0.736363,fineness 4.5; 500 it; default numerics
+19,2026-10-27T14:18:13+00:00,design_0010,never ran (setup error),,fineness 4.5; 500 it; default numerics
+20,2026-10-27T15:44:26+00:00,design_0011,valid,0.750651,fineness 4.5; 500 it; default numerics
+21,2026-10-27T15:56:32+00:00,design_0012,solver diverged,,fineness 4.5; 500 it; potential-flow init; relax p 0.2 U 0.5
+22,2026-10-27T16:15:09+00:00,design_0013,valid,0.7537,fineness 4.5; 500 it; potential-flow init; relax p 0.2 U 0.5
+23,2026-10-27T16:37:56+00:00,design_0014,never ran (setup error),,never ran: SimScale rejected the spec (stable-scheme attempt)
+24,2026-10-27T16:38:05+00:00,design_0015,never ran (setup error),,never ran: SimScale rejected the spec (stable-scheme attempt)
+25,2026-10-27T16:38:16+00:00,design_0016,never ran (setup error),,never ran: SimScale rejected the spec (stable-scheme attempt)
+26,2026-10-27T16:51:41+00:00,design_0017,solver diverged,,fineness 4.5; 500 it; upwind k/omega
+27,2026-10-27T16:57:12+00:00,design_0018,cancelled by user,,fineness 4.5; 500 it; upwind k/omega
+28,2026-10-27T17:22:20+00:00,design_0019,not converged,,fineness 6; 500 it; default numerics
+29,2026-10-27T19:13:17+00:00,design_0020,solver diverged,,fineness 6; 1400 it; default numerics
+30,2026-10-28T15:52:08+00:00,design_0021,runaway (stopped early),,fineness 4.5; 500 it; default numerics
+31,2026-10-28T15:54:28+00:00,design_0022,mesh failed,,fineness 4.5; 500 it; default numerics
+32,2026-10-28T16:09:11+00:00,design_0023,valid,0.786303,fineness 4.5; 500 it; default numerics
+33,2026-10-28T16:21:03+00:00,design_0024,runaway (stopped early),,fineness 4.5; 500 it; default numerics
+34,2026-10-28T20:02:35+00:00,design_0025,valid,0.745666,fineness 4.5; 500 it; default numerics
+35,2026-10-28T20:03:53+00:00,design_0026,mesh failed,,fineness 4.5; 500 it; default numerics
+36,2026-10-28T20:05:13+00:00,design_0027,mesh failed,,fineness 4.5; 500 it; default numerics
+37,2026-10-28T20:23:59+00:00,design_0028,valid,0.731553,fineness 4.5; 500 it; default numerics
+38,2026-10-29T00:11:10+00:00,design_0029,failed,,fineness 4.5; 500 it; default numerics
+39,2026-10-29T02:02:51+00:00,design_0030,runaway (stopped early),,fineness 4.5; 500 it; default numerics
+40,2026-10-29T02:24:43+00:00,design_0031,solver diverged,,fineness 4.5; 500 it; default numerics
+41,2026-10-29T20:18:48+00:00,design_0032,solver diverged,,fineness 4.5; 500 it; default numerics
+42,2026-10-29T20:30:05+00:00,design_0033,runaway (stopped early),,fineness 4.5; 500 it; default numerics
+43,2026-10-29T20:42:35+00:00,design_0034,runaway (stopped early),,fineness 6; 500 it; default numerics
+44,2026-10-29T20:55:21+00:00,design_0035,solver diverged,,fineness 6; 500 it; default numerics
+45,2026-10-30T01:29:51+00:00,design_0036,runaway (stopped early),,fineness 4.5; 500 it; default numerics
+46,2026-10-30T01:41:14+00:00,design_0037,runaway (stopped early),,fineness 4.5; 500 it; default numerics
+47,2026-10-30T01:59:25+00:00,design_0038,runaway (stopped early),,fineness 4.5; 500 it; potential-flow init; relax p 0.2 U 0.5; relax k/omega 0.5; upwind k/omega
+48,2026-10-30T02:10:30+00:00,design_0039,runaway (stopped early),,fineness 4.5; 500 it; default numerics
+49,2026-10-30T18:16:57+00:00,design_0040,failed,,fineness 4.5; 500 it; default numerics
+50,2026-10-30T18:25:08+00:00,design_0041,failed,,fineness 4.5; 500 it; default numerics
+51,2026-10-30T18:39:32+00:00,design_0042,failed,,fineness 4.5; 500 it; default numerics
+52,2026-10-30T19:11:55+00:00,design_0043,valid,0.690709,"fineness 4.5; 500 it; default numerics; partial run, 400 it"
+53,2026-10-31T17:29:43+00:00,design_0044,valid,0.711107,fineness 6; 500 it; default numerics
+54,2026-10-31T17:54:58+00:00,design_0045,valid,0.702064,fineness 6; 500 it; default numerics
+55,2026-11-01T02:26:39+00:00,design_0046,valid,0.687801,fineness 6; 500 it; default numerics
+56,2026-11-01T02:46:16+00:00,design_0047,valid,0.689537,fineness 6; 500 it; default numerics
+57,2026-11-01T02:47:47+00:00,design_0048,mesh failed,,fineness 6; 500 it; default numerics
+58,2026-11-01T03:06:18+00:00,design_0049,valid,0.731195,fineness 6; 500 it; default numerics
+59,2026-11-01T03:26:06+00:00,design_0050,valid,0.703963,fineness 6; 500 it; default numerics
+60,2026-11-01T03:27:37+00:00,design_0051,mesh failed,,fineness 6; 500 it; default numerics
+61,2026-11-01T03:47:10+00:00,design_0052,valid,0.705251,fineness 6; 500 it; default numerics
+62,2026-11-01T04:05:09+00:00,design_0053,valid,0.696085,fineness 6; 500 it; default numerics
+63,2026-11-01T04:22:04+00:00,design_0054,runaway (stopped early),,fineness 6; 500 it; default numerics
+64,2026-11-01T04:41:08+00:00,design_0055,valid,0.683695,fineness 6; 500 it; default numerics
+65,2026-11-01T23:18:20+00:00,design_0056,mesh failed,,fineness 6; 500 it; default numerics
+66,2026-11-01T23:36:01+00:00,design_0057,valid,0.715394,fineness 6; 500 it; default numerics
+67,2026-11-01T23:47:26+00:00,design_0058,solver diverged,,fineness 6; 500 it; default numerics
+68,2026-11-01T23:49:04+00:00,design_0059,mesh failed,,fineness 6; 500 it; default numerics
+69,2026-11-02T00:07:46+00:00,design_0060,valid,0.700325,fineness 6; 500 it; default numerics
+70,2026-11-02T00:26:27+00:00,design_0061,valid,0.708051,fineness 6; 500 it; default numerics
+71,2026-11-02T00:48:47+00:00,design_0062,valid,0.699947,fineness 6; 500 it; default numerics
+72,2026-11-02T01:06:26+00:00,design_0063,valid,0.695789,fineness 6; 500 it; default numerics
+73,2026-11-02T01:26:37+00:00,design_0064,valid,0.709569,fineness 6; 500 it; default numerics
+74,2026-11-02T01:47:50+00:00,design_0065,valid,0.686717,fineness 6; 500 it; default numerics
+75,2026-11-02T19:18:40+00:00,design_0066,valid,0.73915,fineness 6; 500 it; potential-flow init; relax p 0.2 U 0.5
+76,2026-11-03T23:34:41+00:00,design_0067,valid,0.700881,fineness 6; 500 it; default numerics
+77,2026-11-03T23:36:16+00:00,design_0068,mesh failed,,fineness 6; 500 it; default numerics
+78,2026-11-03T23:54:53+00:00,design_0069,valid,0.7015,fineness 6; 500 it; default numerics
+79,2026-11-04T00:15:35+00:00,design_0070,valid,0.700798,fineness 6; 500 it; default numerics
+80,2026-11-04T00:36:53+00:00,design_0071,valid,0.701719,fineness 6; 500 it; default numerics
+81,2026-11-04T00:39:30+00:00,design_0072,mesh failed,,fineness 6; 500 it; default numerics
+82,2026-11-04T00:41:04+00:00,design_0073,mesh failed,,fineness 6; 500 it; default numerics
+83,2026-11-04T01:00:47+00:00,design_0074,valid,0.698659,fineness 6; 500 it; default numerics
+84,2026-11-04T01:22:31+00:00,design_0075,valid,0.697037,fineness 6; 500 it; default numerics
+85,2026-11-04T01:25:08+00:00,design_0076,mesh failed,,fineness 6; 500 it; default numerics

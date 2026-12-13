@@ -1,0 +1,525 @@
+timestamp_utc,design_id,mode,status,outcome,Cd,Cl,Cm,Cl_front,Cl_rear,Cd_final_iter,Cd_window_std,iterations,predicted_Uz_mps,Cd_used_for_Uz,Uz_Cd_source,Uz_nearest_run,Uz_nearest_distance,seed_Cd,mass_kg,ring_count,clamped_rings,projected_diameter_in,reference_area_in2,canopy_depth_in,canopy_triangles,PARACHUTE_DIAMETER,OUTER_RADIUS,RIM_WIDTH,INNER_RADIUS,NUM_RINGS,RING_SPACING_MODE,RING_SPACING_EXPONENT,CUTS_PER_RING,MIN_CUT_LENGTH,MAX_CUT_LENGTH,PARABOLIC_EXPONENT,ENFORCE_RING_OVERLAP,RING_OVERLAP_DEGREES,INNER_RING_OVERLAP_DEGREES,INNER_RING_COUNT,MIN_GAP_DEGREES,INNER_GAP_DEGREES,INNER_GAP_RING_COUNT,VERTICAL_DROP,KERF_FACTOR,SHEET_THICKNESS,EXTRUDE_METHOD,JOINT_OVERLAP,MIN_CAP_RADIUS,DOMAIN_LATERAL_HALF_WIDTH_D,DOMAIN_UPSTREAM_D,DOMAIN_DOWNSTREAM_D,RING_OVERLAP_FRACTION,INNER_OVERLAP_RATIO,simscale_project_id,simscale_simulation_id,simscale_run_id,estimated_core_hours,core_hours_used,run_duration,error,depth_source,depth_extrapolated,depth_notes,SIMPLIFY_TOLERANCE,STING_RADIUS,BRIDGE_EXTRA,CAP_OVERLAP,WELD_STRIPS,solver_settings,CLEAN_SIMPLIFY_TOL,PIN_RADIUS_T,PIN_EXTENSION_T
+2026-10-19T19:51:42+00:00,design_0001,single,failed,earlier session,,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.76895,74.9524,10.6482,62422,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,union,0.03,0.05,2.583,3.113,7,,,7871279013725148382,,,,,,"ApiException: (403)
+Reason: 
+HTTP response headers: HTTPHeaderDict({'Content-Type': 'application/json', 'Content-Length': '194', 'Connection': 'keep-alive', 'Date': 'Mon, 19 Oct 2026 19:51:42 GMT', 'Expires': 'Thu, 01 Jan 1970 00:00:00 UTC', 'Vary': 'Accept-Encoding, Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Authorization, Origin', 'Trace-Id': '3ed833b5', 'Span-Id': 'jxjfmzo2', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '0', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload', 'X-Frame-Options': 'DENY', 'Cache-Control': 'private', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 86d2a920973c0bb25df01e104cc85824.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'IAD61-P9', 'Alt-Svc': 'h3="":443""; ma=86400', 'X-Amz-Cf-Id': 'BF6GIGCVzglQ8s_hKTRHxc0v5ZBfilNocLSzBsl6pc172OfEjSOkcQ==', 'Referrer-Policy': 'strict-origin-when-cross-origin'})
+HTTP response body: {
+  ""code"" : ""not-authorized"",
+  ""details"" : null,
+  ""entries"" : [ ],
+  ""message"" : ""You are not authorized to perform the requested operation."",
+  ""severity"" : ""ERROR"",
+  ""trace"" : ""3ed833b5""
+}
+",,,,,,,,,,,,
+2026-10-19T19:59:23+00:00,design_0001,single,failed,earlier session,,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.76895,74.9524,10.6482,62422,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,union,0.03,0.05,2.583,3.113,7,,,7871279013725148382,,,,0,,"SimScaleError: expected exactly 1 fluid body, found 7 (mapping in /home/user/kiragami_workflow/kirigami-optimizer/runs/design_0001/simscale_entities.json)",,,,,,,,,,,,
+2026-10-19T22:37:20+00:00,design_0001,single,failed,earlier session,,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.76895,74.9524,10.6482,57012,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,union,0.03,0.05,2.583,3.113,7,,,7871279013725148382,,,,0,,"ApiException: (400)
+Reason: 
+HTTP response headers: HTTPHeaderDict({'Content-Type': 'application/json', 'Content-Length': '9839', 'Connection': 'keep-alive', 'Date': 'Mon, 19 Oct 2026 22:37:20 GMT', 'Expires': 'Thu, 01 Jan 1970 00:00:00 UTC', 'Trace-Id': '54ee573f, 54ee573f', 'Span-Id': '6qdju4iy, yyufhzrt', 'Vary': 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Authorization, Origin', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '0', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload', 'X-Frame-Options': 'DENY', 'Cache-Control': 'private', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 f0135d8d4fcc603284169a713f3f48b0.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'ORD58-P17', 'Alt-Svc': 'h3="":443""; ma=86400', 'X-Amz-Cf-Id': 'JuY620Wpp5KP0Z4CvqfeUf-xq4FGS5oWCx_PZv7N0voZItQ-tCkk_w==', 'Referrer-Policy': 'strict-origin-when-cross-origin'})
+HTTP response body: {
+  ""code"" : ""spec-validation-error"",
+  ""details"" : {
+    ""problems"" : [ {
+      ""severity"" : ""ERROR"",
+      ""code"" : ""missing-conditional-value"",
+      ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IS_NOT SIMERICS_ANALYSIS]"",
+      ""path"" : ""$.model.numerics.solvers"",
+      ""allowMarkdown"" : false,
+      ""topoEntities"" : [ ],
+      ""details"" : {
+        ""whenOneOf"" : ""[analysis.type IS_NOT SIMERICS_ANALYSIS]"",
+        ""path"" : ""$.model.numerics.solvers"",
+        ""topoEntities"" : [ ],
+        ""parameterValuesCombinations"" : [ ]
+      },
+      ""errorMessageAddedToI18N"" : false,
+      ""errorDetails"" : {
+        ""parameters"" : [ ],
+        ""details"" : {
+          ""whenOneOf"" : ""[analysis.type IS_NOT SIMERICS_ANALYSIS]"",
+          ""path"" : ""$.model.numerics.solvers"",
+          ""topoEntities"" : [ ],
+          ""parameterValuesCombinations"" : [ ]
+        }
+      }
+    }, {
+      ""severity"" : ""ERROR"",
+      ""code"" : ""missing-conditional-value"",
+      ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.gradient"",
+      ""allowMarkdown"" : false,
+      ""topoEntities"" : [ ],
+      ""details"" : {
+        ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+        ""path"" : ""$.model.numerics.schemes.gradient"",
+        ""topoEntities"" : [ ],
+        ""parameterValuesCombinations"" : [ ]
+      },
+      ""errorMessageAddedToI18N"" : false,
+      ""errorDetails"" : {
+        ""parameters"" : [ ],
+        ""details"" : {
+          ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+          ""path"" : ""$.model.numerics.schemes.gradient"",
+          ""topoEntities"" : [ ],
+          ""parameterValuesCombinations"" : [ ]
+        }
+      }
+    }, {
+      ""severity"" : ""ERROR"",
+      ""code"" : ""missing-conditional-value"",
+      ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.divergence"",
+      ""allowMarkdown"" : false,
+      ""topoEntities"" : [ ],
+      ""details"" : {
+        ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+        ""path"" : ""$.model.numerics.schemes.divergence"",
+        ""topoEntities"" : [ ],
+        ""parameterValuesCombinations"" : [ ]
+      },
+      ""errorMessageAddedToI18N"" : false,
+      ""errorDetails"" : {
+        ""parameters"" : [ ],
+        ""details"" : {
+          ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+          ""path"" : ""$.model.numerics.schemes.divergence"",
+          ""topoEntities"" : [ ],
+          ""parameterValuesCombinations"" : [ ]
+        }
+      }
+    }, {
+      ""severity"" : ""ERROR"",
+      ""code"" : ""missing-conditional-value"",
+      ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.laplacian"",
+      ""allowMarkdown"" : false,
+      ""topoEntities"" : [ ],
+      ""details"" : {
+        ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+        ""path"" : ""$.model.numerics.schemes.laplacian"",
+        ""topoEntities"" : [ ],
+        ""parameterValuesCombinations"" : [ ]
+      },
+      ""errorMessageAddedToI18N"" : false,
+      ""errorDetails"" : {
+        ""parameters"" : [ ],
+        ""details"" : {
+          ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+          ""path"" : ""$.model.numerics.schemes.laplacian"",
+          ""topoEntities"" : [ ],
+          ""parameterValuesCombinations"" : [ ]
+        }
+      }
+    }, {
+      ""severity"" : ""ERROR"",
+      ""code"" : ""missing-conditional-value"",
+      ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.interpolation"",
+      ""allowMarkdown"" : false,
+      ""topoEntities"" : [ ],
+      ""details"" : {
+        ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+        ""path"" : ""$.model.numerics.schemes.interpolation"",
+        ""topoEntities"" : [ ],
+        ""parameterValuesCombinations"" : [ ]
+      },
+      ""errorMessageAddedToI18N"" : false,
+      ""errorDetails"" : {
+        ""parameters"" : [ ],
+        ""details"" : {
+          ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+          ""path"" : ""$.model.numerics.schemes.interpolation"",
+          ""topoEntities"" : [ ],
+          ""parameterValuesCombinations"" : [ ]
+        }
+      }
+    }, {
+      ""severity"" : ""ERROR"",
+      ""code"" : ""missing-conditional-value"",
+      ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.surfaceNormalGradient"",
+      ""allowMarkdown"" : false,
+      ""topoEntities"" : [ ],
+      ""details"" : {
+        ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+        ""path"" : ""$.model.numerics.schemes.surfaceNormalGradient"",
+        ""topoEntities"" : [ ],
+        ""parameterValuesCombinations"" : [ ]
+      },
+      ""errorMessageAddedToI18N"" : false,
+      ""errorDetails"" : {
+        ""parameters"" : [ ],
+        ""details"" : {
+          ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+          ""path"" : ""$.model.numerics.schemes.surfaceNormalGradient"",
+          ""topoEntities"" : [ ],
+          ""parameterValuesCombinations"" : [ ]
+        }
+      }
+    } ],
+    ""parameters"" : [ ]
+  },
+  ""entries"" : [ {
+    ""code"" : ""missing-conditional-value"",
+    ""details"" : {
+      ""whenOneOf"" : ""[analysis.type IS_NOT SIMERICS_ANALYSIS]"",
+      ""path"" : ""$.model.numerics.solvers"",
+      ""topoEntities"" : [ ],
+      ""parameterValuesCombinations"" : [ ]
+    },
+    ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IS_NOT SIMERICS_ANALYSIS]"",
+    ""severity"" : ""ERROR""
+  }, {
+    ""code"" : ""missing-conditional-value"",
+    ""details"" : {
+      ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.gradient"",
+      ""topoEntities"" : [ ],
+      ""parameterValuesCombinations"" : [ ]
+    },
+    ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+    ""severity"" : ""ERROR""
+  }, {
+    ""code"" : ""missing-conditional-value"",
+    ""details"" : {
+      ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.divergence"",
+      ""topoEntities"" : [ ],
+      ""parameterValuesCombinations"" : [ ]
+    },
+    ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+    ""severity"" : ""ERROR""
+  }, {
+    ""code"" : ""missing-conditional-value"",
+    ""details"" : {
+      ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.laplacian"",
+      ""topoEntities"" : [ ],
+      ""parameterValuesCombinations"" : [ ]
+    },
+    ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+    ""severity"" : ""ERROR""
+  }, {
+    ""code"" : ""missing-conditional-value"",
+    ""details"" : {
+      ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.interpolation"",
+      ""topoEntities"" : [ ],
+      ""parameterValuesCombinations"" : [ ]
+    },
+    ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+    ""severity"" : ""ERROR""
+  }, {
+    ""code"" : ""missing-conditional-value"",
+    ""details"" : {
+      ""whenOneOf"" : ""[analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+      ""path"" : ""$.model.numerics.schemes.surfaceNormalGradient"",
+      ""topoEntities"" : [ ],
+      ""parameterValuesCombinations"" : [ ]
+    },
+    ""message"" : ""Value should be present when at least one of the following conditions is met: [analysis.type IN (COMPRESSIBLE,INCOMPRESSIBLE,CONJUGATE_HEAT_TRANSFER,CONVECTIVE_HEAT_TRANSFER,MULTIPHASE)]"",
+    ""severity"" : ""ERROR""
+  } ],
+  ""message"" : ""Unprocessable entity"",
+  ""severity"" : ""ERROR"",
+  ""trace"" : ""54ee573f""
+}
+",fixed,FALSE,,0.0001,0,,,,,,,
+2026-10-19T22:51:32+00:00,design_0001,single,failed,earlier session,,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.76895,74.9524,10.6482,57012,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,union,0.03,0.05,2.583,3.113,7,,,7871279013725148382,5cd1cfad-7bfb-4c01-806f-0327b96a023f,,,0,,"SimScaleError: mesh setup check failed: [{'code': 'unknown-topological-entities',
+ 'details': {'parameterValuesCombinations': [],
+             'path': '$.model.materials.fluids.0.topologicalReference',
+             'topoEntities': [],
+             'unknownEntities': ['B1']},
+ 'message': 'This assignment contains unknown Topological Entities: B1.',
+ 'severity': 'ERROR'}, {'code': 'missing-material-assignment',
+ 'details': {'parameterValuesCombinations': [],
+             'path': '$.model.materials',
+             'topoEntities': [{'label': 'Flow region', 'name': 'B1_TE124126'}]},
+ 'message': 'Please ensure that all CAD entities are assigned a material or '
+            'advanced concept. Missing material or advanced concepts were '
+            'detected for the following entities: Flow region',
+ 'severity': 'ERROR'}, {'code': 'invalid-boundary-condition-assigned-to-tool-body',
+ 'details': {'boundaryCondition': 'Wall 3',
+             'parameterValuesCombinations': [],
+             'path': '$.model.boundaryConditions',
+             'solidParents': ['Flow region',
+                              'Flow region',
+                              'Flow region',
+                              'Flow region'],
+             'topoEntities': [{'label': 'Flow region', 'name': 'B1_TE124126'},
+                              {'label': 'Flow region', 'name': 'B1_TE124126'},
+                              {'label': 'Flow region', 'name': 'B1_TE124126'},
+                              {'label': 'Flow region', 'name': 'B1_TE124126'}]},
+ 'message': 'Invalid boundary condition: Wall 3 has been assigned to at least '
+            'one body without a material assignment: Flow region. Please '
+            'remove this body from the boundary condition assignment.',
+ 'severity': 'ERROR'}, {'code': 'invalid-boundary-condition-assigned-to-tool-body',
+ 'details': {'boundaryCondition': 'Velocity inlet 2',
+             'parameterValuesCombinations': [],
+             'path': '$.model.boundaryConditions',
+             'solidParents': ['Flow region'],
+             'topoEntities': [{'label': 'Flow region', 'name': 'B1_TE124126'}]},
+ 'message': 'Invalid boundary condition: Velocity inlet 2 has been assigned to '
+            'at least one body without a material assignment: Flow region. '
+            'Please remove this body from the boundary condition assignment.',
+ 'severity': 'ERROR'}, {'code': 'invalid-boundary-condition-assigned-to-tool-body',
+ 'details': {'boundaryCondition': 'Pressure outlet 3',
+             'parameterValuesCombinations': [],
+             'path': '$.model.boundaryConditions',
+             'solidParents': ['Flow region'],
+             'topoEntities': [{'label': 'Flow region', 'name': 'B1_TE124126'}]},
+ 'message': 'Invalid boundary condition: Pressure outlet 3 has been assigned '
+            'to at least one body without a material assignment: Flow region. '
+            'Please remove this body from the boundary condition assignment.',
+ 'severity': 'ERROR'}]",fixed,FALSE,,0.0001,0,,,,,,,
+2026-10-20T23:54:17+00:00,design_0001,single,failed,earlier session,,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.63448,72.9031,10.635,26004,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,union,0,0.05,2.583,3.113,7,,,7871279013725148382,a774948e-cc12-4a21-8e3c-099da77e12b4,,,0.0669444,,SimScaleError: simulation estimate 17.72 core hours exceeds cap 6.0,fixed,FALSE,,0.003,0.04,0,,,,,,
+2026-10-21T00:06:32+00:00,design_0002,single,failed,earlier session,,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.63448,72.9031,10.635,26004,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,union,0,0.05,2.583,3.113,7,,,7871279013725148382,35198873-00b1-4213-90a7-572f1b661ab9,fe85f2a3-0c76-4b6b-9fed-72e6e435b3a2,17.72,1.68333,,SimScaleError: simulation run FAILED,fixed,FALSE,,0.003,0.04,0,,,,,,
+2026-10-21T20:01:58+00:00,design_0003,single,failed,earlier session,,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.63448,72.9031,10.635,26004,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,union,0,0.05,2.583,3.113,7,,,7871279013725148382,c0eba005-f3b6-47b0-a983-613f1b046ba3,9d2107e7-c415-4a23-9ed3-606788b0c63a,17.72,0.0694444,,SimScaleError: simulation run FAILED,fixed,FALSE,,0.003,0.04,0,,,,,,
+2026-10-21T20:11:59+00:00,design_0004,single,failed,earlier session,,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.63448,72.9031,10.635,26004,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,union,0,0.05,2.583,3.113,7,,,7871279013725148382,,,,0,,"ApiException: (404)
+Reason: 
+HTTP response headers: HTTPHeaderDict({'Content-Type': 'application/json', 'Content-Length': '462', 'Connection': 'keep-alive', 'Date': 'Wed, 21 Oct 2026 20:11:59 GMT', 'Expires': 'Thu, 01 Jan 1970 00:00:00 UTC', 'Vary': 'Accept-Encoding, Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Authorization, Origin', 'Trace-Id': '63437e1d, 63437e1d', 'Span-Id': '2s2oe2ho, mzncqz3t', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '0', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload', 'X-Frame-Options': 'DENY', 'Cache-Control': 'private', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 07d5eec4594a9bae53f5a0be90a3425a.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'IAD61-P9', 'Alt-Svc': 'h3="":443""; ma=86400', 'X-Amz-Cf-Id': 'lGBIoTEEcIi8jZFwAqfhHoyvpkHFXHyuMmgIWswVYJ2zXhBc-RftqQ==', 'Referrer-Policy': 'strict-origin-when-cross-origin'})
+HTTP response body: {
+  ""code"" : ""not-found"",
+  ""details"" : {
+    ""geometryId"" : ""9b8dbffd-c91d-401f-a21f-748a0b2cccd2""
+  },
+  ""entries"" : [ {
+    ""code"" : ""not-found"",
+    ""details"" : {
+      ""geometryId"" : ""9b8dbffd-c91d-401f-a21f-748a0b2cccd2""
+    },
+    ""message"" : ""Geometry 9b8dbffd-c91d-401f-a21f-748a0b2cccd2 not found"",
+    ""severity"" : ""ERROR""
+  } ],
+  ""message"" : ""Geometry 9b8dbffd-c91d-401f-a21f-748a0b2cccd2 not found"",
+  ""severity"" : ""ERROR"",
+  ""trace"" : ""63437e1d""
+}
+",fixed,FALSE,,0.003,0.04,0,,,,,,
+2026-10-21T20:20:59+00:00,design_0005,single,failed,earlier session,,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.63448,72.9031,10.635,26004,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,union,0,0.05,2.583,3.113,7,,,7871279013725148382,951f0195-38d2-4d3f-b2de-9beb31b4c3d0,0f3cb868-436f-431d-bf92-a21c1c0382b9,17.72,1.34833,,SimScaleError: simulation run FAILED,fixed,FALSE,,0.003,0.04,0,,,,,,
+2026-10-22T00:06:26+00:00,design_0001,single,failed,refused (over the CPU cap),,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.63451,72.9037,10.635,15360,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,legacy,0,0.05,2.583,3.113,7,,,7871279013725148382,ddedd135-878c-4767-b139-d6d25f20f396,,,0.260833,,SimScaleError: simulation estimate 18.66 core hours exceeds cap 5.0,fixed,FALSE,,0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-22T01:30:19+00:00,design_0002,single,ok,valid,0.732699,-0.000219799,0.000329486,0.000219586,-0.000439385,0.733184,0.000278807,500,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.63451,72.9037,10.635,15360,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,legacy,0,0.05,2.583,3.113,7,,,7871279013725148382,bc1c39c3-4be2-42c8-950a-db11e4212d34,13432951-8995-4176-ba07-e63ee8a2e494,18.66,3.51444,PT12M10.061469S,,fixed,FALSE,,0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T03:11:29+00:00,design_0003,optimize,failed,mesh failed,,,,,,,,,-5.2104,0.306856,seed,,,0.306856,0.0238003,20,0,9.61576,72.6201,6.82072,10240,10,5,0.25,1.11361,20,parabolic,0.705828,8,0.05,2.95,1.75,TRUE,11.239,1.87317,5,6,20,5,6.80572,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.681152,0.166667,7871279013725148382,155da162-3d94-4f16-9855-d07f19e3e7fd,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,FALSE,,0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T03:14:47+00:00,design_0004,optimize,failed,mesh failed,,,,,,,,,-5.16938,0.306856,seed,,,0.306856,0.0238003,20,2,9.69207,73.7773,6.82072,12800,10,5,0.25,1.17733,20,parabolic,1.20809,10,0.05,2.95,1.75,TRUE,6.49839,1.08307,5,6,20,5,6.80572,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.541533,0.166667,7871279013725148382,1dadbd64-2df9-418f-9089-fcec7923fc9d,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=10 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T03:31:21+00:00,design_0005,optimize,ok,valid,0.781199,0.00624432,-0.00161202,0.00151014,0.00473419,0.781739,0.000314294,500,-5.20838,0.306856,seed,,,0.306856,0.0238003,31,0,9.6195,72.6766,10.7609,7936,10,5,0.25,0.587836,31,parabolic,1.01332,4,0.05,2.95,1.75,TRUE,20.2107,3.36845,5,6,20,5,10.7459,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.518222,0.166667,7871279013725148382,6c6a02e6-5db7-4f88-955a-4cce2bc384d3,b4d4f7d7-9d3a-4383-8b94-ba137f0c6e76,18.66,2.89806,PT10M24.574974S,,depth_in = 0.3582*n_bands,TRUE,n_bands=30 outside measured 17-29; cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T03:33:40+00:00,design_0006,optimize,failed,mesh failed,,,,,,,,,-5.21986,0.306856,seed scaled by neighbouring CFD / median CFD,design_0005,0.645653,0.306856,0.0238003,27,0,9.59834,72.3573,9.32809,12096,10,5,0.25,0.786003,27,parabolic,0.755079,7,0.05,2.95,1.75,TRUE,14.7901,2.46502,5,6,20,5,9.31309,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.750223,0.166667,7871279013725148382,c8ab7b36-078c-4f8c-8ed0-f16663f11851,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T13:44:26+00:00,design_0007,optimize,failed,solver diverged,,,,,,,,,-5.19662,0.306856,seed scaled by neighbouring CFD / median CFD,design_0005,1.09762,0.306856,0.0238003,23,0,9.64127,73.006,7.8953,8832,10,5,0.25,1.22473,23,parabolic,1.03794,6,0.05,2.95,1.75,TRUE,22.235,3.70583,5,6,20,5,7.8803,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.926458,0.166667,7871279013725148382,2ead538a-b7b3-4fea-a255-0a593d832e5d,2518055a-05cb-4269-be96-eb92b976c55c,18.66,2.57611,,SimScaleError: simulation run FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T14:00:57+00:00,design_0008,optimize,failed,solver diverged,,,,,,,,500,-5.23481,0.306856,seed scaled by neighbouring CFD / median CFD,design_0005,0.592473,0.306856,0.0238003,35,0,9.57093,71.9446,12.1937,8960,10,5,0.25,0.893505,35,parabolic,0.73268,4,0.05,2.95,1.75,TRUE,27.0242,4.50403,5,6,20,5,12.1787,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.692928,0.166667,7871279013725148382,d0bc98ce-d235-49ec-8792-e91a5cb29744,5f7d40ac-4997-454b-b5c0-511b2c651683,18.66,3.17,PT11M19.894239S,implausible Cd -1843276.7: the solver diverged although SimScale reported the run as finished (invalidated afterwards),depth_in = 0.3582*n_bands,TRUE,n_bands=34 outside measured 17-29; cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T14:18:06+00:00,design_0009,optimize,ok,valid,0.736363,-0.00108492,0.000566065,0.0000236075,-0.00110852,0.736798,0.000249164,500,-5.19649,0.306843,seed scaled by neighbouring CFD / median CFD,design_0005,0.821935,0.306856,0.0238003,31,0,9.64171,73.0126,10.7609,11904,10,5,0.25,1.08782,31,parabolic,1.37391,6,0.05,2.95,1.75,TRUE,14.168,2.36133,5,6,20,5,10.7459,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.590334,0.166667,7871279013725148382,70cf3c44-b2f1-4d58-a22c-be600b962906,e7f4ed77-2cea-4dfe-b4c5-138a6c430b1e,18.66,3.23861,PT11M36.155984S,,depth_in = 0.3582*n_bands,TRUE,n_bands=30 outside measured 17-29; cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T14:18:13+00:00,design_0010,optimize,failed,never ran (setup error),,,,,,,,,,,,,,,,26,0,9.66562,73.3752,8.96989,13312,10,5,0.25,0.693096,26,parabolic,1.20534,8,0.05,2.95,1.75,TRUE,9.14934,1.52489,5,6,20,5,8.95489,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.554505,0.166667,7871279013725148382,,,,0,,ValueError: math domain error,depth_in = 0.3582*n_bands,FALSE,,0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T15:44:26+00:00,design_0011,optimize,ok,valid,0.750651,0.00036877,0.000377408,0.000561793,-0.000193023,0.751235,0.000352626,500,-5.18318,0.306897,seed scaled by neighbouring CFD / median CFD,design_0005,0.616262,0.306856,0.0238003,26,0,9.66562,73.3752,8.96989,13312,10,5,0.25,0.693096,26,parabolic,1.20534,8,0.05,2.95,1.75,TRUE,9.14934,1.52489,5,6,20,5,8.95489,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.554505,0.166667,7871279013725148382,69bdb593-582b-4584-8dfb-f86df0eeb299,bf270c70-3bb4-41e7-9cbf-91f7a8e4def6,13.05,3.56306,PT11M47.900337S,,depth_in = 0.3582*n_bands,FALSE,,0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T15:56:32+00:00,design_0012,optimize,failed,solver diverged,,,,,,,,,-5.1967,0.306846,seed scaled by neighbouring CFD / median CFD,design_0009,0.71359,0.306856,0.0238003,23,0,9.64127,73.006,7.8953,8832,10,5,0.25,1.22473,23,parabolic,1.03794,6,0.05,2.95,1.75,TRUE,22.235,3.70583,5,6,20,5,7.8803,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.926458,0.166667,7871279013725148382,6776afa1-c4af-4572-b96d-1bfa7852058d,3684875e-27c8-4521-8dfc-13c45a7a6d7a,4.29,2.02167,,SimScaleError: simulation run FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; potential-flow init; relax p 0.2 U 0.5,,,
+2026-10-27T16:15:09+00:00,design_0013,single,ok,valid,0.7537,-0.000652267,0.00106092,0.000734787,-0.00138705,0.753936,0.000125173,500,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.63451,72.9037,10.635,15360,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,legacy,0,0.05,2.583,3.113,7,,,7871279013725148382,a8e80d87-7e88-4845-a977-0961ad37e1bd,fbd0b24f-c683-4b44-a3fc-46806eb35e2f,13.05,3.44889,PT12M25.487634S,,fixed,FALSE,,0.0001,0.04,0,,1,fineness 4.5; 500 it; potential-flow init; relax p 0.2 U 0.5,,,
+2026-10-27T16:37:56+00:00,design_0014,optimize,failed,never ran (setup error),,,,,,,,,-5.1967,0.306846,seed scaled by neighbouring CFD / median CFD,design_0009,0.71359,0.306856,0.0238003,23,0,9.64127,73.006,7.8953,8832,10,5,0.25,1.22473,23,parabolic,1.03794,6,0.05,2.95,1.75,TRUE,22.235,3.70583,5,6,20,5,7.8803,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.926458,0.166667,7871279013725148382,,,,0,,"ApiException: (400)
+Reason: 
+HTTP response headers: HTTPHeaderDict({'Content-Type': 'application/json', 'Content-Length': '1914', 'Connection': 'keep-alive', 'Date': 'Tue, 27 Oct 2026 16:37:56 GMT', 'Expires': 'Thu, 01 Jan 1970 00:00:00 UTC', 'Trace-Id': '0815c552, 0815c552', 'Span-Id': 'qwzmtx7j, xhk5ikv7', 'Vary': 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Authorization, Origin', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '0', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload', 'X-Frame-Options': 'DENY', 'Cache-Control': 'private', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 92e9bd63c231b05a53ff468818f03f94.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'ORD58-P15', 'Alt-Svc': 'h3="":443""; ma=86400', 'X-Amz-Cf-Id': '4itVFAQsmPLz-dVOvE_co1xGz4PFzDIUU3-7gB6TONswNsx_TT5LLQ==', 'Referrer-Policy': 'strict-origin-when-cross-origin'})
+HTTP response body: {
+  ""code"" : ""spec-validation-error"",
+  ""details"" : {
+    ""problems"" : [ {
+      ""severity"" : ""ERROR"",
+      ""code"" : ""invalid-object-subtype"",
+      ""message"" : ""Invalid subtype found: GaussUpwindDivergenceScheme. Valid subtype(s): GaussLinearDivergenceScheme, GaussLinearUpwindVUnlimitedDivergenceScheme."",
+      ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+      ""allowMarkdown"" : false,
+      ""topoEntities"" : [ ],
+      ""details"" : {
+        ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+        ""actualSubtype"" : ""GaussUpwindDivergenceScheme"",
+        ""validSubtypes"" : [ ""GaussLinearDivergenceScheme"", ""GaussLinearUpwindVUnlimitedDivergenceScheme"" ],
+        ""parameterValuesCombinations"" : [ ],
+        ""topoEntities"" : [ ]
+      },
+      ""errorMessageAddedToI18N"" : false,
+      ""errorDetails"" : {
+        ""parameters"" : [ ],
+        ""details"" : {
+          ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+          ""actualSubtype"" : ""GaussUpwindDivergenceScheme"",
+          ""validSubtypes"" : [ ""GaussLinearDivergenceScheme"", ""GaussLinearUpwindVUnlimitedDivergenceScheme"" ],
+          ""parameterValuesCombinations"" : [ ],
+          ""topoEntities"" : [ ]
+        }
+      }
+    } ],
+    ""parameters"" : [ ]
+  },
+  ""entries"" : [ {
+    ""code"" : ""invalid-object-subtype"",
+    ""details"" : {
+      ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+      ""actualSubtype"" : ""GaussUpwindDivergenceScheme"",
+      ""validSubtypes"" : [ ""GaussLinearDivergenceScheme"", ""GaussLinearUpwindVUnlimitedDivergenceScheme"" ],
+      ""parameterValuesCombinations"" : [ ],
+      ""topoEntities"" : [ ]
+    },
+    ""message"" : ""Invalid subtype found: GaussUpwindDivergenceScheme. Valid subtype(s): GaussLinearDivergenceScheme, GaussLinearUpwindVUnlimitedDivergenceScheme."",
+    ""severity"" : ""ERROR""
+  } ],
+  ""message"" : ""Unprocessable entity"",
+  ""severity"" : ""ERROR"",
+  ""trace"" : ""0815c552""
+}
+",depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,never ran: SimScale rejected the spec (stable-scheme attempt),,,
+2026-10-27T16:38:05+00:00,design_0015,optimize,failed,never ran (setup error),,,,,,,,,-5.23351,0.307008,seed scaled by neighbouring CFD / median CFD,design_0005,0.592473,0.306856,0.0238003,35,0,9.57093,71.9446,12.1937,8960,10,5,0.25,0.893505,35,parabolic,0.73268,4,0.05,2.95,1.75,TRUE,27.0242,4.50403,5,6,20,5,12.1787,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.692928,0.166667,7871279013725148382,,,,0,,"ApiException: (400)
+Reason: 
+HTTP response headers: HTTPHeaderDict({'Content-Type': 'application/json', 'Content-Length': '1914', 'Connection': 'keep-alive', 'Date': 'Tue, 27 Oct 2026 16:38:05 GMT', 'Expires': 'Thu, 01 Jan 1970 00:00:00 UTC', 'Trace-Id': '59f65bf7, 59f65bf7', 'Span-Id': '2lkg73ew, tjmiqrcx', 'Vary': 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Authorization, Origin', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '0', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload', 'X-Frame-Options': 'DENY', 'Cache-Control': 'private', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 92e9bd63c231b05a53ff468818f03f94.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'ORD58-P15', 'Alt-Svc': 'h3="":443""; ma=86400', 'X-Amz-Cf-Id': 'FXzMuZZcY2sULz1pdLAtlguqdOLgmoqwJQoSl5h1s-NMR1oi4BsYOA==', 'Referrer-Policy': 'strict-origin-when-cross-origin'})
+HTTP response body: {
+  ""code"" : ""spec-validation-error"",
+  ""details"" : {
+    ""problems"" : [ {
+      ""severity"" : ""ERROR"",
+      ""code"" : ""invalid-object-subtype"",
+      ""message"" : ""Invalid subtype found: GaussUpwindDivergenceScheme. Valid subtype(s): GaussLinearDivergenceScheme, GaussLinearUpwindVUnlimitedDivergenceScheme."",
+      ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+      ""allowMarkdown"" : false,
+      ""topoEntities"" : [ ],
+      ""details"" : {
+        ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+        ""actualSubtype"" : ""GaussUpwindDivergenceScheme"",
+        ""validSubtypes"" : [ ""GaussLinearDivergenceScheme"", ""GaussLinearUpwindVUnlimitedDivergenceScheme"" ],
+        ""parameterValuesCombinations"" : [ ],
+        ""topoEntities"" : [ ]
+      },
+      ""errorMessageAddedToI18N"" : false,
+      ""errorDetails"" : {
+        ""parameters"" : [ ],
+        ""details"" : {
+          ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+          ""actualSubtype"" : ""GaussUpwindDivergenceScheme"",
+          ""validSubtypes"" : [ ""GaussLinearDivergenceScheme"", ""GaussLinearUpwindVUnlimitedDivergenceScheme"" ],
+          ""parameterValuesCombinations"" : [ ],
+          ""topoEntities"" : [ ]
+        }
+      }
+    } ],
+    ""parameters"" : [ ]
+  },
+  ""entries"" : [ {
+    ""code"" : ""invalid-object-subtype"",
+    ""details"" : {
+      ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+      ""actualSubtype"" : ""GaussUpwindDivergenceScheme"",
+      ""validSubtypes"" : [ ""GaussLinearDivergenceScheme"", ""GaussLinearUpwindVUnlimitedDivergenceScheme"" ],
+      ""parameterValuesCombinations"" : [ ],
+      ""topoEntities"" : [ ]
+    },
+    ""message"" : ""Invalid subtype found: GaussUpwindDivergenceScheme. Valid subtype(s): GaussLinearDivergenceScheme, GaussLinearUpwindVUnlimitedDivergenceScheme."",
+    ""severity"" : ""ERROR""
+  } ],
+  ""message"" : ""Unprocessable entity"",
+  ""severity"" : ""ERROR"",
+  ""trace"" : ""59f65bf7""
+}
+",depth_in = 0.3582*n_bands,TRUE,n_bands=34 outside measured 17-29; cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,never ran: SimScale rejected the spec (stable-scheme attempt),,,
+2026-10-27T16:38:16+00:00,design_0016,single,failed,never ran (setup error),,,,,,,,,-6.148,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.63451,72.9037,10.635,15360,10,5,0.25,0.75,30,parabolic,1.15,8,0.05,2.95,1.75,TRUE,16,14,6,6,6,5,10.62,0.85,0.015,legacy,0,0.05,2.583,3.113,7,,,7871279013725148382,,,,0,,"ApiException: (400)
+Reason: 
+HTTP response headers: HTTPHeaderDict({'Content-Type': 'application/json', 'Content-Length': '1914', 'Connection': 'keep-alive', 'Date': 'Tue, 27 Oct 2026 16:38:16 GMT', 'Expires': 'Thu, 01 Jan 1970 00:00:00 UTC', 'Trace-Id': '2ac29f38, 2ac29f38', 'Span-Id': '2beq62qq, fgxjnrux', 'Vary': 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Authorization, Origin', 'X-Content-Type-Options': 'nosniff', 'X-XSS-Protection': '0', 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload', 'X-Frame-Options': 'DENY', 'Cache-Control': 'private', 'X-Cache': 'Error from cloudfront', 'Via': '1.1 9b9d51d09843a8fb67e0230c8b540698.cloudfront.net (CloudFront)', 'X-Amz-Cf-Pop': 'IAD61-P9', 'Alt-Svc': 'h3="":443""; ma=86400', 'X-Amz-Cf-Id': 'mo0awnl4R2vZwOQFW1uOGggXT-cmmScBsQ7IuRnGQQGtXWZ5OJ-OuQ==', 'Referrer-Policy': 'strict-origin-when-cross-origin'})
+HTTP response body: {
+  ""code"" : ""spec-validation-error"",
+  ""details"" : {
+    ""problems"" : [ {
+      ""severity"" : ""ERROR"",
+      ""code"" : ""invalid-object-subtype"",
+      ""message"" : ""Invalid subtype found: GaussUpwindDivergenceScheme. Valid subtype(s): GaussLinearDivergenceScheme, GaussLinearUpwindVUnlimitedDivergenceScheme."",
+      ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+      ""allowMarkdown"" : false,
+      ""topoEntities"" : [ ],
+      ""details"" : {
+        ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+        ""actualSubtype"" : ""GaussUpwindDivergenceScheme"",
+        ""validSubtypes"" : [ ""GaussLinearDivergenceScheme"", ""GaussLinearUpwindVUnlimitedDivergenceScheme"" ],
+        ""parameterValuesCombinations"" : [ ],
+        ""topoEntities"" : [ ]
+      },
+      ""errorMessageAddedToI18N"" : false,
+      ""errorDetails"" : {
+        ""parameters"" : [ ],
+        ""details"" : {
+          ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+          ""actualSubtype"" : ""GaussUpwindDivergenceScheme"",
+          ""validSubtypes"" : [ ""GaussLinearDivergenceScheme"", ""GaussLinearUpwindVUnlimitedDivergenceScheme"" ],
+          ""parameterValuesCombinations"" : [ ],
+          ""topoEntities"" : [ ]
+        }
+      }
+    } ],
+    ""parameters"" : [ ]
+  },
+  ""entries"" : [ {
+    ""code"" : ""invalid-object-subtype"",
+    ""details"" : {
+      ""path"" : ""$.model.numerics.schemes.divergence.forDefault"",
+      ""actualSubtype"" : ""GaussUpwindDivergenceScheme"",
+      ""validSubtypes"" : [ ""GaussLinearDivergenceScheme"", ""GaussLinearUpwindVUnlimitedDivergenceScheme"" ],
+      ""parameterValuesCombinations"" : [ ],
+      ""topoEntities"" : [ ]
+    },
+    ""message"" : ""Invalid subtype found: GaussUpwindDivergenceScheme. Valid subtype(s): GaussLinearDivergenceScheme, GaussLinearUpwindVUnlimitedDivergenceScheme."",
+    ""severity"" : ""ERROR""
+  } ],
+  ""message"" : ""Unprocessable entity"",
+  ""severity"" : ""ERROR"",
+  ""trace"" : ""2ac29f38""
+}
+",fixed,FALSE,,0.0001,0.04,0,,1,never ran: SimScale rejected the spec (stable-scheme attempt),,,
+2026-10-27T16:51:41+00:00,design_0017,optimize,failed,solver diverged,,,,,,,,,-5.1967,0.306846,seed scaled by neighbouring CFD / median CFD,design_0009,0.71359,0.306856,0.0238003,23,0,9.64127,73.006,7.8953,8832,10,5,0.25,1.22473,23,parabolic,1.03794,6,0.05,2.95,1.75,TRUE,22.235,3.70583,5,6,20,5,7.8803,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.926458,0.166667,7871279013725148382,9f434422-a3dd-4ba1-8d6d-1554df8df87b,86382eb2-a12b-47a5-b345-ee506397881c,4.29,2.31361,,SimScaleError: simulation run FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; upwind k/omega,,,
+2026-10-27T17:22:20+00:00,design_0019,optimize,failed,not converged,,,,,,,,500,-5.1967,0.306846,seed scaled by neighbouring CFD / median CFD,design_0009,0.71359,0.306856,0.0238003,23,0,9.64127,73.006,7.8953,8832,10,5,0.25,1.22473,23,parabolic,1.03794,6,0.05,2.95,1.75,TRUE,22.235,3.70583,5,6,20,5,7.8803,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.926458,0.166667,7871279013725148382,c8565426-cd37-4fbd-a899-2aac2e15a13c,90390340-1dfb-4d6c-975f-28a3cc1da8cf,13.05,4.59861,PT16M28.69872S,"not converged: Cd still rising (noise 3.9%, drift +11.3%); not a steady-state result (invalidated afterwards)",depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,,
+2026-10-27T19:13:17+00:00,design_0020,optimize,failed,solver diverged,,,,,,,,,-5.1967,0.306846,seed scaled by neighbouring CFD / median CFD,design_0009,0.71359,0.306856,0.0238003,23,0,9.64127,73.006,7.8953,8832,10,5,0.25,1.22473,23,parabolic,1.03794,6,0.05,2.95,1.75,TRUE,22.235,3.70583,5,6,20,5,7.8803,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.926458,0.166667,7871279013725148382,cd21f702-f8ab-48aa-849d-01366a3a03fc,31befc53-4d30-4ba5-848a-e687145321dc,9.04,11.5553,,SimScaleError: implausible Cd 33.217751056421065: the solver diverged although SimScale reported the run as finished,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 1400 it; default numerics,,,
+2026-10-28T15:52:08+00:00,design_0021,optimize,failed,runaway (stopped early),,,,,,,,,-5.17913,0.306916,seed scaled by neighbouring CFD / median CFD,design_0011,0.492282,0.306856,0.0238003,29,0,9.67287,73.4853,10.0445,9280,10,5,0.25,0.67361,29,parabolic,1.40686,5,0.05,2.95,1.75,TRUE,21.4893,3.58155,5,6,20,5,10.0295,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.716309,0.166667,7871279013725148382,41d5fd2e-2548-4ea5-9afc-bd14bd23ada9,9e0456b5-3b4c-4d1e-9979-475a5f33da2a,4.29,1.40028,,SimScaleError: simulation run cancelled: diverging: Cd = -62.63 is outside any physical range (1.27 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-28T15:54:28+00:00,design_0022,optimize,failed,mesh failed,,,,,,,,,-5.19414,0.306662,seed scaled by neighbouring CFD / median CFD,design_0009,0.519465,0.306856,0.0238003,32,0,9.64891,73.1217,11.1191,14336,10,5,0.25,1.08712,32,parabolic,1.49418,7,0.05,2.95,1.75,TRUE,18.2142,3.0357,5,6,20,5,11.1041,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.923908,0.166667,7871279013725148382,12485d47-92a2-43fc-b2c5-7ec0c99f45ed,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,n_bands=31 outside measured 17-29; cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-28T16:09:11+00:00,design_0023,optimize,ok,valid,0.786303,0.000172183,-0.000166369,-0.0000802775,0.000252461,0.786755,0.000272255,500,-5.18705,0.306954,seed scaled by neighbouring CFD / median CFD,design_0011,0.364877,0.306856,0.0238003,29,0,9.65752,73.2522,10.0445,11136,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,f1e4c5ca-b90e-4c6f-84a2-50c7896ec5bd,d566ca0f-ffdb-4ec1-8332-b45953f7a12f,4.29,2.92528,PT10M30.977212S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-28T16:21:03+00:00,design_0024,optimize,failed,runaway (stopped early),,,,,,,,,-5.21076,0.30785,seed scaled by neighbouring CFD / median CFD,design_0005,0.365492,0.306856,0.0238003,30,0,9.59956,72.3757,10.4027,7680,10,5,0.25,0.800463,30,parabolic,0.85777,4,0.05,2.95,1.75,TRUE,19.3059,3.21765,5,6,20,5,10.3877,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.495024,0.166667,7871279013725148382,d7c287c3-f3c4-43de-863c-da4ba6a39f39,b826a24b-710f-4171-9112-31d04685575e,4.29,2.21306,,SimScaleError: simulation run cancelled: diverging: Cd = 10.98 is outside any physical range (2.08 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-27T16:57:12+00:00,design_0018,optimize,cancelled,cancelled by user,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.692928,0.166667,,68844e8b-901d-476d-82cf-8bffab59937f,3b6d4e87-e503-4253-918d-6d633a3f04f7,4.29,0.561389,,cancelled by the user (stable-scheme test abandoned after design_0017 showed the divergence is a mesh problem),,,,,,,,,fineness 4.5; 500 it; upwind k/omega,,,
+2026-10-28T20:02:35+00:00,design_0025,optimize,ok,valid,0.745666,0.000263157,-0.000031865,0.0000997137,0.000163444,0.746193,0.000308701,500,-5.18818,0.30698,seed scaled by neighbouring CFD / median CFD,design_0023,0.575874,0.306856,0.0238003,27,0,9.65501,73.2141,9.32809,6912,10,5,0.25,0.572258,27,parabolic,1.13767,4,0.05,2.95,1.75,TRUE,20.2308,3.3718,5,6,20,5,9.31309,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.518738,0.166667,7871279013725148382,627defb3-420b-45d5-8400-af6b26652630,2c336e8e-83c8-4587-8331-018790f9d08e,4.29,2.71306,PT9M45.78176S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-28T20:03:53+00:00,design_0026,optimize,failed,mesh failed,,,,,,,,,-5.18082,0.308821,seed scaled by neighbouring CFD / median CFD,design_0011,0.298246,0.306856,0.0238003,30,0,9.63985,72.9844,10.4027,11520,10,5,0.25,0.689759,30,parabolic,1.17836,6,0.05,2.95,1.75,TRUE,7.94476,1.32413,5,6,20,5,10.3877,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.331032,0.166667,7871279013725148382,4239bcbc-8670-4776-ae25-fac5f4520cb0,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-28T20:05:13+00:00,design_0027,optimize,failed,mesh failed,,,,,,,,,-5.20746,0.305997,seed scaled by neighbouring CFD / median CFD,design_0009,0.365057,0.306856,0.0238003,30,0,9.63469,72.9063,10.4027,11520,10,5,0.25,1.15569,30,parabolic,1.28439,6,0.05,2.95,1.75,TRUE,10.8323,1.80538,5,6,20,5,10.3877,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.451344,0.166667,7871279013725148382,0dbb9225-0895-4789-aca0-1cf275378410,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-28T20:23:59+00:00,design_0028,optimize,ok,valid,0.731553,0.000240506,0.000911281,0.00103153,-0.000791028,0.731995,0.000265017,500,-5.1861,0.306856,seed scaled by neighbouring CFD / median CFD,design_0011,0.839018,0.306856,0.0238003,32,0,9.66083,73.3025,11.1191,16384,10,5,0.25,0.597756,32,parabolic,1.42189,8,0.05,2.95,1.75,TRUE,13.9069,2.31781,5,6,20,5,11.1041,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.842841,0.166667,7871279013725148382,9a2bd2fc-fabd-479c-844d-67c5dd0f51a3,054bb190-540a-4641-b2ca-8eeaba1925cc,13.05,3.88861,PT13M32.446229S,,depth_in = 0.3582*n_bands,TRUE,n_bands=31 outside measured 17-29,0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,,
+2026-10-29T00:11:10+00:00,design_0029,single,failed,failed,,,,,,,,,-5.187,0.310899,override (seed scaled by neighbouring CFD / median CFD),design_0023,0.25,0.306856,0.0238003,29,0,9.66104,73.3056,10.0493,29186,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,clean,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,ed555221-941b-462d-9e62-be8a6111b6f0,,,2.02389,,"SimScaleError: meshing cancelled: used 2.02 CPU h, over the 2 CPU h cap (2.02 CPU h billed)",depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0,0,,1,fineness 4.5; 500 it; default numerics,0.002,,
+2026-10-29T02:02:51+00:00,design_0030,optimize,failed,runaway (stopped early),,,,,,,,,-5.18705,0.306856,override (seed),,,0.306856,0.0238003,29,0,9.66104,73.3056,10.0493,26718,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,clean,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,47d32aae-0fcf-4e93-a036-ae133e785bb6,813834da-d778-47ca-a275-d2483751d759,4.29,1.14861,,SimScaleError: simulation run cancelled: diverging: Cd = -254.49 is outside any physical range (1.05 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,0.002,,
+2026-10-29T02:24:43+00:00,design_0031,optimize,failed,solver diverged,,,,,,,,,-5.18082,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.64332,73.0371,10.4076,25886,10,5,0.25,0.689759,30,parabolic,1.17836,6,0.05,2.95,1.75,TRUE,7.94476,1.32413,5,6,20,5,10.3877,0.85,0.015,clean,0,0.05,2.583,3.113,7,0.331032,0.166667,7871279013725148382,c661e779-8ab5-43a5-9365-7819a21acca5,e05088dc-40f1-4c0c-8d14-30474f3ec472,4.29,0.100278,,SimScaleError: simulation run FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,0.002,,
+2026-10-29T20:18:48+00:00,design_0032,optimize,failed,solver diverged,,,,,,,,,-5.18705,0.306856,override (seed),,,0.306856,0.0238003,29,0,9.66104,73.3056,10.0493,26682,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,clean,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,aa1ce4c0-e39e-4432-8201-9c5d830aca3b,67d60e7c-00f1-4f85-92be-857c4673c3db,4.29,1.11389,,SimScaleError: simulation run FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,0.002,,
+2026-10-29T20:30:05+00:00,design_0033,optimize,failed,runaway (stopped early),,,,,,,,,-5.18082,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.64332,73.0371,10.4076,25848,10,5,0.25,0.689759,30,parabolic,1.17836,6,0.05,2.95,1.75,TRUE,7.94476,1.32413,5,6,20,5,10.3877,0.85,0.015,clean,0,0.05,2.583,3.113,7,0.331032,0.166667,7871279013725148382,532ed2b4-8856-4508-82e9-a66b7cda2856,10c826ce-ebca-4a39-bc5a-94d45bd3b3f9,4.29,0.923889,,SimScaleError: simulation run cancelled: diverging: Cd = 3927.21 is outside any physical range (0.83 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,0.002,,
+2026-10-29T20:42:35+00:00,design_0034,optimize,failed,runaway (stopped early),,,,,,,,,-5.18705,0.306856,override (seed),,,0.306856,0.0238003,29,0,9.66104,73.3056,10.0493,26682,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,clean,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,7b5629f9-804e-4f4b-bd86-a711e36e259c,4cc72a48-1f6e-4632-9246-ec02be1493a9,45.23,2.87639,,SimScaleError: simulation run cancelled: diverging: Cd = 92122.95 is outside any physical range (2.75 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,0.002,,
+2026-10-29T20:55:21+00:00,design_0035,optimize,failed,solver diverged,,,,,,,,,-5.18082,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.64332,73.0371,10.4076,25848,10,5,0.25,0.689759,30,parabolic,1.17836,6,0.05,2.95,1.75,TRUE,7.94476,1.32413,5,6,20,5,10.3877,0.85,0.015,clean,0,0.05,2.583,3.113,7,0.331032,0.166667,7871279013725148382,d64e2e8e-552b-4d0c-86a3-7b7074db0393,d6549941-e34c-4247-bb5f-e5b2d2f1c12e,45.23,0.121389,,SimScaleError: simulation run FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,0.002,,
+2026-10-30T01:29:51+00:00,design_0036,optimize,failed,runaway (stopped early),,,,,,,,,-5.18705,0.306856,override (seed),,,0.306856,0.0238003,29,0,9.6665,73.3885,10.0542,36988,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,lattice,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,10dfdae9-a3be-4e2f-a4e8-8952786e35d6,cad00b0e-c0c2-47be-9e3f-43d69b09f7d4,13.05,1.64778,,SimScaleError: simulation run cancelled: diverging: Cd = 808797872909000.00 is outside any physical range (1.52 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,0.9,0.3
+2026-10-30T01:41:14+00:00,design_0037,optimize,failed,runaway (stopped early),,,,,,,,,-5.18082,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.64884,73.1206,10.4124,38232,10,5,0.25,0.689759,30,parabolic,1.17836,6,0.05,2.95,1.75,TRUE,7.94476,1.32413,5,6,20,5,10.3877,0.85,0.015,lattice,0,0.05,2.583,3.113,7,0.331032,0.166667,7871279013725148382,9afd1ade-1beb-4ac3-b536-ff77e2e66966,7e35b5f9-e730-481e-aff6-ae1ce82f2e29,13.05,1.42889,,SimScaleError: simulation run cancelled: diverging: Cd = 824.38 is outside any physical range (1.30 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,0.9,0.3
+2026-10-30T01:59:25+00:00,design_0038,optimize,failed,runaway (stopped early),,,,,,,,,-5.18705,0.306856,override (seed),,,0.306856,0.0238003,29,0,9.6665,73.3885,10.0542,36988,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,lattice,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,afc61fba-4582-495b-b7fd-9e7c6f3b12de,b41af994-7dd3-4b6f-b45c-1f3c5034f08e,13.05,1.39944,,SimScaleError: simulation run cancelled: diverging: Cd = 625.09 is outside any physical range (1.29 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; potential-flow init; relax p 0.2 U 0.5; relax k/omega 0.5; upwind k/omega,,0.9,0.3
+2026-10-30T02:10:30+00:00,design_0039,optimize,failed,runaway (stopped early),,,,,,,,,-2.5,0.306856,override (seed),,,0.306856,0.0238003,29,0,9.6665,73.3885,10.0542,36988,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,lattice,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,2328cf45-034f-45f5-bef3-991b41d5b044,215ed6ea-77c1-40ed-858f-1fe4adc3cd3e,13.05,1.35861,,SimScaleError: simulation run cancelled: diverging: Cd = 619.89 is outside any physical range (1.25 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,0.9,0.3
+2026-10-30T18:16:57+00:00,design_0040,optimize,failed,failed,,,,,,,,,-5.18705,0.306856,override (seed),,,0.306856,0.0238003,29,0,9.6665,73.3885,10.0542,36988,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,lattice,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,ac1b3078-c4e9-4e5c-9bf2-fc994f36eeb2,,,0.939722,,SimScaleError: mesh quality gate: 583 tetrahedra with non-orthogonality > 88 degrees (limit 250); solver not started,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,0.9,0.3
+2026-10-30T18:25:08+00:00,design_0041,optimize,failed,failed,,,,,,,,,-5.18082,0.306856,override (seed),,,0.306856,0.0238003,30,0,9.64884,73.1206,10.4124,38232,10,5,0.25,0.689759,30,parabolic,1.17836,6,0.05,2.95,1.75,TRUE,7.94476,1.32413,5,6,20,5,10.3877,0.85,0.015,lattice,0,0.05,2.583,3.113,7,0.331032,0.166667,7871279013725148382,029ff779-86e9-49b5-ae4c-cec4a5b0ce49,,,0.855,,SimScaleError: mesh quality gate: 376 tetrahedra with non-orthogonality > 88 degrees (limit 250); solver not started,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,0.9,0.3
+2026-10-30T18:39:32+00:00,design_0042,optimize,failed,failed,,,,,,,,,-5.18705,0.306856,override (seed),,,0.306856,0.0238003,29,0,9.6665,73.3885,10.0542,36988,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,lattice,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,c938c295-780d-46d7-8983-6e4308b04815,af1dedab-e572-48db-abd4-f636ea422391,13.65,5.48139,,"SimScaleError: simulation run cancelled: used 4.53 CPU h, over the 4.13278 CPU h cap (4.61 CPU h billed)",depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 4.5; 500 it; default numerics,,0.9,0.3
+2026-10-30T19:11:55+00:00,design_0043,optimize,ok,valid,0.690709,0.000100452,0.000436916,0.000487142,-0.00038669,0.690871,0.000107576,400,-5.18705,0.306856,override (seed),,,0.306856,0.0238003,29,0,9.6665,73.3885,10.0542,36988,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,lattice,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,7bbf51ed-de9b-443c-b44d-c7e7aead377c,206fd7b4-2640-449a-bb68-fff949aa4d24,13.65,18.3936,,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,"fineness 4.5; 500 it; default numerics; partial run, 400 it",,0.9,0.3
+2026-10-31T17:29:43+00:00,design_0044,optimize,ok,valid,0.711107,0.00089933,-0.000219791,0.000229874,0.000669456,0.71145,0.000197263,500,-5.18705,0.306856,override (seed scaled by neighbouring CFD / median CFD),design_0043,0,0.306856,0.0238003,29,0,9.65752,73.2522,10.0445,11136,10,5,0.25,0.736079,29,parabolic,1.29924,6,0.05,2.95,1.75,TRUE,9.1694,1.52823,5,6,20,5,10.0295,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,9f5df20b-54f4-4675-a70d-b461efa24571,e103989d-720e-4ed0-906f-b47ecf47dddd,45.23,6.42611,PT11M43.656929S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-10-31T17:54:58+00:00,design_0045,optimize,ok,valid,0.702064,0.000878726,0.000640513,0.00107988,-0.00020115,0.702379,0.00017417,500,-5.1861,0.306856,override (seed scaled by neighbouring CFD / median CFD),design_0043,0.997164,0.306856,0.0238003,32,0,9.66083,73.3025,11.1191,16384,10,5,0.25,0.597756,32,parabolic,1.42189,8,0.05,2.95,1.75,TRUE,13.9069,2.31781,5,6,20,5,11.1041,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.842841,0.166667,7871279013725148382,29edd241-0740-4b94-9f66-c03cbeec555f,8589f424-fbb2-4d7c-b97a-6e633b5d66eb,45.23,7.78806,,,depth_in = 0.3582*n_bands,TRUE,n_bands=31 outside measured 17-29,0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T02:26:39+00:00,design_0046,optimize,ok,valid,0.687801,0.0000910919,0.0000149746,0.0000605206,0.0000305713,0.688206,0.000226155,500,-5.17958,0.306863,seed scaled by neighbouring CFD / median CFD,design_0044,0.667686,0.306856,0.0238003,29,0,9.67286,73.4852,10.0445,7424,10,5,0.25,0.67361,29,parabolic,1.40686,4,0.05,2.95,1.75,TRUE,27.9361,4.65601,5,6,20,5,10.0295,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.716309,0.166667,7871279013725148382,991a2a21-230c-49e5-8f41-fd43f02dfb87,d3031a7f-d1e7-472b-9bac-68c5752ed36a,45.23,6.22278,PT11M18.413132S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T02:46:16+00:00,design_0047,optimize,ok,valid,0.689537,0.000243545,0.000531246,0.000653018,-0.000409473,0.689757,0.000115538,500,-5.19251,0.306856,seed scaled by neighbouring CFD / median CFD,design_0045,0.832144,0.306856,0.0238003,32,0,9.6489,73.1216,11.1191,12288,10,5,0.25,1.08712,32,parabolic,1.49418,6,0.05,2.95,1.75,TRUE,22.1738,3.69563,5,6,20,5,11.1041,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.923908,0.166667,7871279013725148382,71cbfd6d-9ee2-4875-a1ec-75b95345c4ea,6dbed737-0cf0-434a-b2d0-cba2a69db8c5,6.3,7.20833,,,depth_in = 0.3582*n_bands,TRUE,n_bands=31 outside measured 17-29; cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T02:47:47+00:00,design_0048,optimize,failed,mesh failed,,,,,,,,,-5.22633,0.306856,seed scaled by neighbouring CFD / median CFD,design_0044,1.12479,0.306856,0.0238003,27,0,9.58645,72.1781,9.32809,10368,10,5,0.25,1.13347,27,parabolic,0.727203,6,0.05,2.95,1.75,TRUE,21.6186,3.6031,5,6,20,5,9.31309,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.900774,0.166667,7871279013725148382,e35c542d-70c2-4098-a32a-2b499e702552,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T03:06:18+00:00,design_0049,optimize,ok,valid,0.731195,0.00327217,0.00165359,0.00328968,-0.0000175087,0.731685,0.000576224,500,-5.1713,0.308827,seed scaled by neighbouring CFD / median CFD,design_0044,0.25,0.306856,0.0238003,29,0,9.65751,73.2522,10.0445,9280,10,5,0.25,0.736079,29,parabolic,1.29924,5,0.05,2.95,1.75,TRUE,11.4618,1.91029,5,6,20,5,10.0295,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,b9066c6f-3f64-4cba-bd97-52bd38d879df,79413061-c9aa-4ef0-adea-0f1ca3313334,45.23,6.56722,PT11M58.288048S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T03:26:06+00:00,design_0050,optimize,ok,valid,0.703963,0.000279321,0.000938502,0.00107816,-0.000798841,0.704319,0.000198587,500,-5.17824,0.307376,seed scaled by neighbouring CFD / median CFD,design_0044,0.416263,0.306856,0.0238003,30,0,9.6673,73.4008,10.4027,13440,10,5,0.25,0.716982,30,parabolic,1.42537,7,0.05,2.95,1.75,TRUE,11.0757,1.84596,5,6,20,5,10.3877,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.561813,0.166667,7871279013725148382,4da3d7f0-c067-4c53-9da5-d1e91ed4c464,800370a5-28b9-4ad8-ab7e-040ab4484614,45.23,6.90528,,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T03:27:37+00:00,design_0051,optimize,failed,mesh failed,,,,,,,,,-5.20222,0.306752,seed scaled by neighbouring CFD / median CFD,design_0047,0.565621,0.306856,0.0238003,30,0,9.63252,72.8736,10.4027,13440,10,5,0.25,1.16419,30,parabolic,1.26643,7,0.05,2.95,1.75,TRUE,15.831,2.6385,5,6,20,5,10.3877,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.803022,0.166667,7871279013725148382,53cb373e-9cd5-4c1d-bed9-91f71e9a2fdf,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T03:47:10+00:00,design_0052,optimize,ok,valid,0.705251,0.000283088,0.00156619,0.00170774,-0.00142465,0.705596,0.00016789,500,-5.18905,0.307536,seed scaled by neighbouring CFD / median CFD,design_0049,0.465904,0.306856,0.0238003,28,0,9.64465,73.0572,9.68628,8960,10,5,0.25,0.948384,28,parabolic,1.21317,5,0.05,2.95,1.75,TRUE,18.5728,3.09546,5,6,20,5,9.67128,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.619093,0.166667,7871279013725148382,e66645f7-5bbb-4db2-b37e-8f40ccc09b7f,655af33c-d053-4349-8f05-faa7a218e2b6,45.23,7.49528,,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T04:05:09+00:00,design_0053,optimize,ok,valid,0.696085,0.000587011,0.00124239,0.0015359,-0.000948889,0.696447,0.000204899,500,-5.20158,0.306809,seed scaled by neighbouring CFD / median CFD,design_0046,0.605587,0.306856,0.0238003,28,0,9.63281,72.8779,9.68628,8960,10,5,0.25,0.514771,28,parabolic,0.995816,5,0.05,2.95,1.75,TRUE,23.9824,3.99706,5,6,20,5,9.67128,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.799413,0.166667,7871279013725148382,15aec990-e618-4f66-80fb-79ec9f1bcd1b,80ae97aa-0f73-40e7-a078-f1fb0a7edf1f,45.23,6.24333,PT11M21.087315S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T04:22:04+00:00,design_0054,optimize,failed,runaway (stopped early),,,,,,,,,-5.20231,0.306628,seed scaled by neighbouring CFD / median CFD,design_0053,0.477976,0.306856,0.0238003,30,0,9.63429,72.9003,10.4027,9600,10,5,0.25,0.553431,30,parabolic,1.09335,5,0.05,2.95,1.75,TRUE,29.5625,4.92709,5,6,20,5,10.3877,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.985417,0.166667,7871279013725148382,02c7e84b-aee0-4de1-ab76-5ac03c5871bc,87d208ea-bf31-4604-94cf-b715442e3fa8,45.23,5.47861,,SimScaleError: simulation run cancelled: diverging: Cd rose 65% in the last 100 iterations (1.022 -> 1.691) instead of settling (5.25 CPU h billed),depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T04:41:08+00:00,design_0055,optimize,ok,valid,0.683695,0.000808335,0.000346451,0.000750619,0.0000577162,0.683863,0.000083113,500,-5.21279,0.306855,seed scaled by neighbouring CFD / median CFD,design_0047,0.853272,0.306856,0.0238003,32,0,9.61137,72.5538,11.1191,14336,10,5,0.25,1.25,32,parabolic,1.16316,7,0.05,2.95,1.75,TRUE,7.2518,1.20863,5,6,20,5,11.1041,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.367845,0.166667,7871279013725148382,88ae0730-fc65-4a7b-9675-d4ccc8a09c37,271722c5-0ded-471f-b031-9946c50eead8,45.23,6.79861,PT12M21.900475S,,depth_in = 0.3582*n_bands,TRUE,n_bands=31 outside measured 17-29; cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T23:18:20+00:00,design_0056,optimize,failed,mesh failed,,,,,,,,,-5.18928,0.307519,seed scaled by neighbouring CFD / median CFD,design_0044,0.455584,0.306856,0.0238003,31,0,9.64449,73.0548,10.7609,11904,10,5,0.25,0.597661,31,parabolic,1.23257,6,0.05,2.95,1.75,TRUE,7.4514,1.2419,5,6,20,5,10.7459,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.310475,0.166667,7871279013725148382,84ff1174-d131-4cbc-962c-7eaef4d07ca7,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,n_bands=30 outside measured 17-29; cuts_per_ring=6 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T23:36:01+00:00,design_0057,optimize,ok,valid,0.715394,0.000321373,0.000852651,0.00101334,-0.000691964,0.715837,0.000254262,500,-5.17993,0.308182,seed scaled by neighbouring CFD / median CFD,design_0049,0.416162,0.306856,0.0238003,28,0,9.65151,73.1611,9.68628,7168,10,5,0.25,0.689344,28,parabolic,1.18895,4,0.05,2.95,1.75,TRUE,7.8,1.3,5,6,20,5,9.67128,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.2,0.166667,7871279013725148382,e5ca5cdd-cb30-4166-b06d-84a4a4ead8df,98f1e040-49bb-4b93-bc38-253a9ea8f4c1,45.23,6.32889,PT11M30.913418S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T23:47:26+00:00,design_0058,optimize,failed,solver diverged,,,,,,,,,-5.17063,0.308603,seed scaled by neighbouring CFD / median CFD,design_0049,0.389042,0.306856,0.0238003,30,0,9.66227,73.3243,10.4027,9600,10,5,0.25,0.5,30,parabolic,1.30923,5,0.05,2.95,1.75,TRUE,8.8164,1.4694,5,6,20,5,10.3877,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.29388,0.166667,7871279013725148382,5a532d13-7b91-4d6c-babe-9e505ed62b61,cca5e64e-7b9e-464a-8679-6e67d33797f0,45.23,3.7875,,SimScaleError: simulation run FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-01T23:49:04+00:00,design_0059,optimize,failed,mesh failed,,,,,,,,,-5.21558,0.306851,seed scaled by neighbouring CFD / median CFD,design_0055,0.763961,0.306856,0.0238003,32,0,9.6063,72.4773,11.1191,8192,10,5,0.25,1.18432,32,parabolic,1.08851,4,0.05,2.95,1.75,TRUE,16.878,2.813,5,6,20,5,11.1041,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.43277,0.166667,7871279013725148382,c17e25bf-6441-472a-8db1-4a50282e1df6,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,n_bands=31 outside measured 17-29; cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-02T00:07:46+00:00,design_0060,optimize,ok,valid,0.700325,0.000182627,0.00144653,0.00153784,-0.00135521,0.700716,0.000221026,500,-5.20783,0.306788,seed scaled by neighbouring CFD / median CFD,design_0053,0.503104,0.306856,0.0238003,27,0,9.62157,72.7079,9.32809,6912,10,5,0.25,0.5,27,parabolic,0.872575,4,0.05,2.95,1.75,TRUE,19.8642,3.3107,5,6,20,5,9.31309,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.509338,0.166667,7871279013725148382,c880b75f-a9bc-4101-9714-29ef27abbe80,6b659856-f14a-4823-8056-d28c92db2f07,45.23,6.61861,PT12M2.137658S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-02T00:26:27+00:00,design_0061,optimize,ok,valid,0.708051,0.00048545,0.000795441,0.00103817,-0.000552716,0.708446,0.000226349,500,-5.1826,0.307858,seed scaled by neighbouring CFD / median CFD,design_0052,0.441175,0.306856,0.0238003,27,0,9.6516,73.1626,9.32809,8640,10,5,0.25,0.689545,27,parabolic,1.14495,5,0.05,2.95,1.75,TRUE,14.431,2.40516,5,6,20,5,9.31309,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.481033,0.166667,7871279013725148382,dbe636ad-dcf6-458c-83e0-154af051f425,7400f3d2-ef1a-4300-886e-73b2630ae101,45.23,6.67694,PT12M10.728424S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-02T00:48:47+00:00,design_0062,optimize,ok,valid,0.699947,0.000343173,0.00180065,0.00197224,-0.00162906,0.700271,0.000173071,500,-5.21083,0.306619,seed scaled by neighbouring CFD / median CFD,design_0053,0.452226,0.306856,0.0238003,28,0,9.6187,72.6646,9.68628,7168,10,5,0.25,0.719422,28,parabolic,0.934222,4,0.05,2.95,1.75,TRUE,39,6.5,5,6,20,5,9.67128,0.85,0.015,legacy,0,0.05,2.583,3.113,7,1,0.166667,7871279013725148382,77414460-d12e-4a30-9f50-09d39e644023,58a9f351-4145-4be4-ad19-a009ddd9f388,13.05,4.22194,PT15M6.001626S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-02T01:06:26+00:00,design_0063,optimize,ok,valid,0.695789,0.000401985,0.000882217,0.00108321,-0.000681225,0.696174,0.000213019,500,-5.20487,0.306884,seed scaled by neighbouring CFD / median CFD,design_0052,0.640577,0.306856,0.0238003,27,0,9.62555,72.768,9.32809,6912,10,5,0.25,1.1764,27,parabolic,1.07586,4,0.05,2.95,1.75,TRUE,10.4688,1.74479,5,6,20,5,9.31309,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.26843,0.166667,7871279013725148382,99f903cf-affb-4970-8444-f0633a441f72,00dc354c-f194-4da3-a026-9a9f50dc704e,45.23,6.20389,PT11M18.153278S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-02T01:26:37+00:00,design_0064,optimize,ok,valid,0.709569,0.000379271,0.00149643,0.00168606,-0.00130679,0.709905,0.000184114,500,-5.18555,0.30686,seed scaled by neighbouring CFD / median CFD,design_0045,0.661122,0.306856,0.0238003,29,4,9.66178,73.3169,10.0445,14848,10,5,0.25,0.526354,29,parabolic,1.2675,8,0.05,2.95,1.75,TRUE,16.5,2.75,5,6,20,5,10.0295,0.85,0.015,legacy,0,0.05,2.583,3.113,7,1,0.166667,7871279013725148382,5b20fdd7-8659-4e15-8cf3-ef016b700428,7443f793-9407-4c97-aaf6-7f32b5e81d9a,45.23,7.06167,,,depth_in = 0.3582*n_bands,FALSE,,0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-02T01:47:50+00:00,design_0065,optimize,ok,valid,0.686717,0.000071924,0.000922896,0.000958858,-0.000886934,0.687077,0.000196804,500,-5.20375,0.306874,seed scaled by neighbouring CFD / median CFD,design_0052,0.525709,0.306856,0.0238003,28,0,9.62776,72.8016,9.68628,7168,10,5,0.25,1.10614,28,parabolic,1.11602,4,0.05,2.95,1.75,TRUE,36.5453,6.09088,5,6,20,5,9.67128,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.937059,0.166667,7871279013725148382,f0b427da-230c-4444-ac98-e9e34e46ccb1,45dac004-db07-43f1-b96b-451526e65841,13.05,4.23,PT15M10.994366S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-02T19:18:40+00:00,design_0066,optimize,ok,valid,0.73915,0.00214476,0.0039357,0.00500808,-0.00286332,0.739371,0.00119763,500,-5.1713,0.31262,override (seed scaled by neighbouring CFD / median CFD),design_0049,0,0.306856,0.0238003,29,0,9.65751,73.2522,10.0445,9280,10,5,0.25,0.736079,29,parabolic,1.29924,5,0.05,2.95,1.75,TRUE,11.4618,1.91029,5,6,20,5,10.0295,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.382058,0.166667,7871279013725148382,e5b4ad8c-7200-4582-98b4-44f0a8c367d5,42378f90-1822-47d0-abea-c4fbbf74c7bd,45.23,6.44778,PT11M46.151525S,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; potential-flow init; relax p 0.2 U 0.5,,0.6,0.2
+2026-11-03T23:34:41+00:00,design_0067,optimize,ok,valid,0.700881,0.0003006,0.0004268,0.0005771,-0.0002765,0.70114,0.000157064,500,-5.20479,0.30697,seed scaled by neighbouring CFD / median CFD,design_0049,0.61978,0.306856,0.0238003,31,0,9.62434,72.7499,10.7609,7936,10,5,0.25,1.01173,31,parabolic,1.17709,4,0.05,2.95,1.75,TRUE,12.0878,2.01463,5,6,20,5,10.7459,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.309943,0.166667,7871279013725148382,71d9998c-ce9b-4813-9cc1-2543cb48e87a,3b3070d5-9ccc-490d-bc2a-573491594196,45.23,6.43056,PT11M42.035725S,,depth_in = 0.3582*n_bands,TRUE,n_bands=30 outside measured 17-29; cuts_per_ring=4 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-03T23:36:16+00:00,design_0068,optimize,failed,mesh failed,,,,,,,,,-5.21024,0.307032,seed scaled by neighbouring CFD / median CFD,design_0052,0.48811,0.306856,0.0238003,29,0,9.61331,72.5832,10.0445,9280,10,5,0.25,1.1156,29,parabolic,1.02722,5,0.05,2.95,1.75,TRUE,10.7644,1.79407,5,6,20,5,10.0295,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.358815,0.166667,7871279013725148382,b672c70a-efe3-40d6-b1da-686fdd87e4cb,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-03T23:54:53+00:00,design_0069,optimize,ok,valid,0.7015,0.00042001,0.000402287,0.000612292,-0.000192282,0.701915,0.000239689,500,-5.16372,0.309291,seed scaled by neighbouring CFD / median CFD,design_0049,0.357187,0.306856,0.0238003,28,0,9.66442,73.357,9.68628,8960,10,5,0.25,0.939587,28,parabolic,1.38,5,0.05,2.95,1.75,TRUE,9.61773,1.60295,5,6,20,5,9.67128,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.320591,0.166667,7871279013725148382,7a53c65b-25fb-40e2-99c3-9f715fd96148,5de72a9f-fb9c-45d9-9b54-8f18efdabaeb,45.23,6.8475,,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=5 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-04T00:15:35+00:00,design_0070,optimize,ok,valid,0.700798,-0.000931842,0.00124363,0.000777707,-0.00170955,0.701068,0.00014794,500,-5.19606,0.306808,seed scaled by neighbouring CFD / median CFD,design_0050,0.540128,0.306856,0.0238003,32,0,9.64305,73.033,11.1191,16384,10,5,0.25,0.891224,32,parabolic,1.35954,8,0.05,2.95,1.75,TRUE,7.95551,1.32592,5,6,20,5,11.1041,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.482152,0.166667,7871279013725148382,9082369e-584f-43b8-8c89-28158fa1dff7,241a786f-f081-4f0d-88f6-1b537f618f8b,45.23,7.3675,,,depth_in = 0.3582*n_bands,TRUE,n_bands=31 outside measured 17-29,0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-04T00:36:53+00:00,design_0071,optimize,ok,valid,0.701719,0.0000725225,0.000791017,0.000827279,-0.000754756,0.702034,0.000169899,500,-5.20649,0.306859,seed scaled by neighbouring CFD / median CFD,design_0053,0.607008,0.306856,0.0238003,27,0,9.62293,72.7285,9.32809,12096,10,5,0.25,0.506349,27,parabolic,0.883894,7,0.05,2.95,1.75,TRUE,19.7143,3.28571,5,6,20,5,9.31309,0.85,0.015,legacy,0,0.05,2.583,3.113,7,1,0.166667,7871279013725148382,84436a2f-fe6a-44c2-8c66-c50470be7b39,0a9424d8-d681-4a59-aada-a540d54abbf7,6.3,7.14333,,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-04T00:39:30+00:00,design_0072,optimize,failed,mesh failed,,,,,,,,,-5.22996,0.306855,seed scaled by neighbouring CFD / median CFD,design_0047,0.824914,0.306856,0.0238003,32,0,9.57982,72.0783,11.1191,14336,10,5,0.25,1.08698,32,parabolic,0.791867,7,0.05,2.95,1.75,TRUE,19.7143,3.28571,5,6,20,5,11.1041,0.85,0.015,legacy,0,0.05,2.583,3.113,7,1,0.166667,7871279013725148382,f5f38a4e-a336-4dda-8bed-782a44a500f1,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,n_bands=31 outside measured 17-29; cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-04T00:41:04+00:00,design_0073,optimize,failed,mesh failed,,,,,,,,,-5.18284,0.30686,seed scaled by neighbouring CFD / median CFD,design_0052,0.694441,0.306856,0.0238003,27,0,9.66684,73.3937,9.32809,12096,10,5,0.25,1.14233,27,parabolic,1.4259,7,0.05,2.95,1.75,TRUE,16.363,2.72717,5,6,20,5,9.31309,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.830009,0.166667,7871279013725148382,1d53b80a-659e-440d-a75a-b6b089423ac3,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-04T01:00:47+00:00,design_0074,optimize,ok,valid,0.698659,0.000308237,0.000758504,0.000912622,-0.000604385,0.698873,0.000110088,500,-5.2047,0.306886,seed scaled by neighbouring CFD / median CFD,design_0045,0.472531,0.306856,0.0238003,32,0,9.62582,72.7722,11.1191,14336,10,5,0.25,0.5,32,parabolic,1.08085,7,0.05,2.95,1.75,TRUE,16.3887,2.73145,5,6,20,5,11.1041,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.83131,0.166667,7871279013725148382,717f48ce-c429-45be-a357-dbc3d138ce78,11c2bdb5-03e6-4a1e-b424-52fbe2b0f24c,45.23,6.96972,,,depth_in = 0.3582*n_bands,TRUE,n_bands=31 outside measured 17-29; cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-04T01:22:31+00:00,design_0075,optimize,ok,valid,0.697037,-0.0000910356,0.000855129,0.000809611,-0.000900647,0.697346,0.000166865,500,-5.19394,0.306988,seed scaled by neighbouring CFD / median CFD,design_0064,0.527899,0.306856,0.0238003,29,0,9.64418,73.05,10.0445,12992,10,5,0.25,0.86894,29,parabolic,1.22845,7,0.05,2.95,1.75,TRUE,18.5292,3.08821,5,6,20,5,10.0295,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.939889,0.166667,7871279013725148382,fc5de8ac-59d9-4245-bb05-585d12eb03ee,156470de-e89f-4d1b-97d3-146e31458d3d,6.3,7.26917,,,depth_in = 0.3582*n_bands,TRUE,cuts_per_ring=7 never measured ([8.0]),0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2
+2026-11-04T01:25:08+00:00,design_0076,optimize,failed,mesh failed,,,,,,,,,-5.18116,0.306856,seed scaled by neighbouring CFD / median CFD,design_0069,0.90058,0.306856,0.0238003,27,0,9.67003,73.4421,9.32809,13824,10,5,0.25,1.25,27,parabolic,1.5,8,0.05,2.95,1.75,TRUE,7.13146,1.18858,5,6,20,5,9.31309,0.85,0.015,legacy,0,0.05,2.583,3.113,7,0.43221,0.166667,7871279013725148382,6b555d95-2985-4c49-a205-99d63348d22b,,,0,,SimScaleError: meshing FAILED,depth_in = 0.3582*n_bands,FALSE,,0.0001,0.04,0,,1,fineness 6; 500 it; default numerics,,0.6,0.2

@@ -1,0 +1,4 @@
+design,role,CFD Cd,mean fall time (s),trials,drop Cd outdoors,+- (1 s.e.),CFD error % (outdoors),drop Cd indoor-scaled,+- (1 s.e.),CFD error % (indoor-scaled)
+0057,Best chute,0.7154,1.342,5,0.611,0.058,17.0,0.744,0.071,-3.8
+0049,Close second,0.7312,1.334,5,0.603,0.028,21.2,0.734,0.034,-0.4
+0065,Worst chute,0.6867,0.946,5,0.305,0.029,125.0,0.371,0.035,84.9
