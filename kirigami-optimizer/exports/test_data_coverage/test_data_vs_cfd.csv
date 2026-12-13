@@ -1,0 +1,45 @@
+sheet row,session,chute,cuts,rings,spacing exponent,overlap (deg),trials,mean fall time (s),std (s),Cd equivalent (drop),modelled in CFD?,CFD design(s),CFD Cd,SimScale
+2,outdoor (4.937 m),K(Base),8.0,24.0,0.75,12,5,1.102,0.086,0.41,no,,,no geometry or simulation
+3,outdoor (4.937 m),inner spaced,8.0,14.0,0.6,8°,5,1.046,0.091,0.37,no,,,no geometry or simulation
+4,outdoor (4.937 m),balanced,8.0,18.0,0.85,8–12°,5,1.130,0.030,0.43,no,,,no geometry or simulation
+5,outdoor (4.937 m),dense,8.0,24.0,1.0,10–14°,5,1.088,0.008,0.40,no,,,no geometry or simulation
+6,outdoor (4.937 m),inner reinforced,8.0,24.0,0.75,8–15°,5,1.060,0.031,0.38,no,,,no geometry or simulation
+7,outdoor (4.937 m),many rings,8.0,30.0,1.15,12–16°,5,1.258,0.147,0.54,no,,,no geometry or simulation
+9,outdoor (4.937 m),tight_s075_ol10to12,8.0,30.0,0.75,10-12,5,1.040,0.053,0.37,no,,,no geometry or simulation
+10,outdoor (4.937 m),r30_open_s115_ol14to16,8.0,30.0,1.15,14-16,5,0.976,0.045,0.32,yes,"design_0001,design_0002,design_0013,design_0016",0.7327; 0.7537,simulated
+11,outdoor (4.937 m),medium_s095_ol12to14,8.0,30.0,0.95,12-14,5,1.132,0.058,0.43,no,,,no geometry or simulation
+13,outdoor (4.937 m),cpr12,12.0,30.0,0.95,12-14,5,1.070,0.032,0.39,no,,,no geometry or simulation
+14,outdoor (4.937 m),cpr10,10.0,30.0,0.95,12-14,5,1.196,0.127,0.49,no,,,no geometry or simulation
+15,outdoor (4.937 m),cpr8,8.0,30.0,0.95,12-14,5,1.054,0.030,0.38,no,,,no geometry or simulation
+16,outdoor (4.937 m),cpr6,6.0,30.0,0.95,12-14,5,1.206,0.066,0.49,no,,,no geometry or simulation
+17,outdoor (4.937 m),cpr4,4.0,30.0,0.95,up to 14,5,1.252,0.061,0.53,no,,,no geometry or simulation
+19,outdoor (4.937 m),small,,30.0,0.95,15.54-16.36,5,1.150,0.104,0.45,no,,,no geometry or simulation
+20,outdoor (4.937 m),medium,,30.0,0.95,17.98-19.9,5,1.136,0.061,0.44,no,,,no geometry or simulation
+21,outdoor (4.937 m),large,,30.0,0.95,21.41-26.98,5,1.066,0.050,0.39,no,,,no geometry or simulation
+22,outdoor (4.937 m),XL,,30.0,0.95,24.85-26.98,5,1.142,0.107,0.44,no,,,no geometry or simulation
+24,outdoor (4.937 m),kirigami_test5_4cpr_r30_s115_ol12to16.dxf,4.0,30.0,1.15,5–16,5,1.096,0.072,0.41,no,,,no geometry or simulation
+25,outdoor (4.937 m),kirigami_test5_10cpr_r30_s115_ol12to16.dxf,10.0,30.0,1.15,5–12,5,1.190,0.060,0.48,no,,,no geometry or simulation
+26,outdoor (4.937 m),kirigami_test5_4cpr_r30_s095_ol10to12.dxf,4.0,30.0,0.95,5–12,5,1.212,0.066,0.50,no,,,no geometry or simulation
+27,outdoor (4.937 m),10-30 12-16,10.0,30.0,1.15,12-16,5,1.148,0.039,0.45,no,,,no geometry or simulation
+28,outdoor (4.937 m),24-10,,24.0,1.15,10,5,1.322,0.049,0.59,no,,,no geometry or simulation
+29,outdoor (4.937 m),24-14,14.0,24.0,1.15,14,5,1.150,0.023,0.45,no,,,no geometry or simulation
+30,outdoor (4.937 m),32-14,14.0,32.0,1.15,14,5,1.126,0.055,0.43,no,,,no geometry or simulation
+33,outdoor (4.937 m),4cpr 31 r,4.0,31.0,1.15,12-16,5,1.154,0.101,0.45,no,,,no geometry or simulation
+34,outdoor (4.937 m),6 cpr 24 r,8.0,24.0,1.15,12-16,5,1.144,0.090,0.44,no,,,no geometry or simulation
+39,outdoor (4.937 m),"design_0057 (Inner R: 0.69"" 4/28)",4,28,1.19,1.3-7.8,5,1.342,0.143,0.61,yes,design_0057,0.7154,simulated
+40,outdoor (4.937 m),"design_0065 (Inner R: 1.11"" 4/28)",4,28,1.12,6.1-36.6,5,0.946,0.099,0.30,yes,design_0065,0.6867,simulated
+41,outdoor (4.937 m),"design_0049 (Inner R: 0.74"" 5/29)",5,29,1.3,1.9-11.5,5,1.334,0.069,0.60,yes,"design_0049,design_0066",0.7312; 0.7391,simulated
+43,indoor (13 ft),"""in 10""",,,,,5,0.876,0.023,0.40,no,,,no geometry or simulation
+44,indoor (13 ft),"""in 25""",,,,,5,1.164,0.029,0.71,no,,,"geometry imported, no simulation: batch_20261116_234649_04"
+45,indoor (13 ft),"""in 40""",,,,,5,1.182,0.026,0.74,no,,,"geometry imported, no simulation: batch_20261116_234649_05"
+46,indoor (13 ft),"""in 78""",,,,,5,1.194,0.042,0.75,no,,,"geometry imported, no simulation: batch_20261116_234649_06"
+47,indoor (13 ft),"""OV12""",,,,,5,1.122,0.023,0.66,no,,,"geometry imported, no simulation: batch_20261116_234649_01"
+48,indoor (13 ft),"""OV18""",,,,,2,0.975,0.007,0.50,no,,,"geometry imported, no simulation: batch_20261116_234649_02"
+49,indoor (13 ft),"""OV26""",,,,,2,0.925,0.021,0.45,no,,,"geometry imported, no simulation: batch_20261116_234649_03"
+52,indoor (13 ft),Control(7.8),,,,,3,1.177,0.006,0.73,no,,,"geometry imported, no simulation: batch_20261116_234649_06 (same as in 78)"
+53,indoor (13 ft),uni 09,,,,,5,1.172,0.041,0.72,no,,,"geometry imported, no simulation: batch_20261210_165413_01"
+54,indoor (13 ft),uni 10,,,,,5,1.144,0.034,0.69,no,,,"geometry imported, no simulation: batch_20261210_165413_02"
+55,indoor (13 ft),uni 11,,,,,5,1.108,0.027,0.65,no,,,"geometry imported, no simulation: batch_20261210_165413_03"
+56,indoor (13 ft),uni 12,,,,,5,1.110,0.024,0.65,no,,,"geometry imported, no simulation: batch_20261210_165413_04"
+57,indoor (13 ft),uni 13,,,,,5,1.128,0.039,0.67,no,,,no geometry or simulation
+59,indoor nylon,design 0049/ 9 in diamter,,,,,5,0.890,0.040,,no,,,no geometry or simulation
