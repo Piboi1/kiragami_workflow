@@ -185,83 +185,110 @@ with open(OUT / "fig6_cfd_vs_drop_tests.csv", "w", newline="") as f:
 print("outdoor:", [(r["id"], round(r["cfd"], 3), round(r["drop"], 3), round(r["e_raw"])) for r in rows], "scale", round(SCALE, 3))
 print("indoor:", [(r["id"], round(r["cfd"], 3), round(r["drop"], 3), round(r["e_raw"])) for r in irows])
 
-# ------------------------------------------------------------------ figure 7: every attempt in time order
+# ------------------------------------------------------------------ figure 7: the runs that produced a Cd, in time order
+from matplotlib.patches import Ellipse
+n_all = len(runs)
 runs.sort(key=lambda r: r["timestamp_utc"])
-n = len(runs)
-x = np.arange(1, n + 1)
-t = [datetime.fromisoformat(r["timestamp_utc"]) for r in runs]
-fig, ax = plt.subplots(figsize=(13, 6.6))
-ymin, ymax, yfail = 0.655, 0.805, 0.665
-fine_start = next(i for i, r in enumerate(runs) if "fineness 6" in r["solver_settings"] and r["outcome"] == "valid")
-ax.axvspan(0.5, x[fine_start] - 0.5, color="#F5F5F7", lw=0)
-ax.text(1, ymax - 0.004, "coarse mesh (fineness 4.5)", fontsize=10.5, color=FG2, va="top", fontweight="medium")
-ax.text(x[fine_start] + 0.4, ymax - 0.004, "fine mesh (fineness 6)", fontsize=10.5, color=ACC, va="top", fontweight="medium")
-ok = [(xi, r) for xi, r in zip(x, runs) if r["outcome"] == "valid"]
-bad = [(xi, r) for xi, r in zip(x, runs) if r["outcome"] != "valid"]
-ax.scatter([xi for xi, _ in bad], [yfail] * len(bad), marker="x", s=26, color="#8E8E93", lw=1.2, zorder=3)
-ax.text(1, yfail + 0.0095, f"{len(bad)} attempts gave no Cd (mesh failed, diverged, stopped or never ran)", fontsize=9.5, color=FG2, va="center")
+ok = [r for r in runs if r["outcome"] == "valid"]          # only the attempts that produced a Cd
+x = np.arange(1, len(ok) + 1)
+pos = {r["design_id"][-4:]: (xi, float(r["Cd"])) for xi, r in zip(x, ok)}
+t = [datetime.fromisoformat(r["timestamp_utc"]) for r in ok]
+fig, ax = plt.subplots(figsize=(13.4, 7.4))
+ymin, ymax = 0.645, 0.806
+fine_start = next(i for i, r in enumerate(ok) if "fineness 6" in r["solver_settings"])
+val_start = next(i for i, r in enumerate(ok) if r["timestamp_utc"][:10] >= "2026-12-13")
+ax.axvspan(0.4, x[fine_start] - 0.5, color="#F5F5F7", lw=0)
+ax.text(0.6, ymin + 0.003, "coarse mesh (fineness 4.5)", fontsize=10.5, color=FG2, va="bottom", fontweight="medium")
+ax.text(16.0, ymin + 0.003, "fine mesh (fineness 6)", fontsize=10.5, color=ACC, va="bottom", fontweight="medium")
 special = lambda r: "partial" in r["solver_settings"] or "potential-flow" in r["solver_settings"]
-VAL_FROM = "2026-12-13"  # the indoor validation batch (six chutes) was run on this day
-is_val = lambda r: r["timestamp_utc"][:10] >= VAL_FROM
-val_x = [xi for xi, r in zip(x, runs) if is_val(r)]
-val_ok = [(xi, r) for xi, r in ok if is_val(r)]
-if val_x:  # a break in the time axis: the earlier attempts ended on Nov 4
-    ax.plot([val_x[0] - 0.5] * 2, [ymin, ymax - 0.036], color=FG2, lw=1.0, ls=(0, (4, 3)), zorder=1)
-    ax.text(n + 0.4, ymax - 0.004, "5 weeks later, Dec 13:\nindoor validation batch", fontsize=9.5, color=IC, va="top", ha="right", fontweight="semibold", linespacing=1.3)
-for xi, r in ok:
+for xi, r in zip(x, ok):
     cd = float(r["Cd"]); fine = "fineness 6" in r["solver_settings"]
-    if is_val(r):
-        ax.scatter(xi, cd, marker="s", s=58, color=IC, edgecolor="white", lw=0.8, zorder=6)
+    if xi - 1 >= val_start:
+        ax.scatter(xi, cd, marker="s", s=62, color=IC, edgecolor="white", lw=0.8, zorder=6)
     elif special(r):
-        ax.scatter(xi, cd, marker="^", s=70, facecolor="white", edgecolor="#B26A00", lw=1.8, zorder=5)
+        ax.scatter(xi, cd, marker="^", s=78, facecolor="white", edgecolor="#B26A00", lw=1.8, zorder=5)
     elif fine:
-        ax.scatter(xi, cd, marker="D", s=52, color=ACC, edgecolor="white", lw=0.8, zorder=5)
+        ax.scatter(xi, cd, marker="D", s=56, color=ACC, edgecolor="white", lw=0.8, zorder=5)
     else:
-        ax.scatter(xi, cd, marker="o", s=60, facecolor="white", edgecolor=FG2, lw=1.8, zorder=5)
-lab = {"design_0002": ("0002 baseline", (-8, -18)), "design_0005": ("0005", (-6, 12)), "design_0023": ("0023  0.786", (8, 6)),
-       "design_0044": ("0044", (-6, 16)), "design_0049": ("0049", (-4, 12)), "design_0066": ("0066: repeat of 0049", (-8, 10)),
-       "design_0057": ("0057", (-8, -16)), "design_0065": ("0065", (0, -16)), "design_0055": ("0055", (0, -16))}
-byid = {r["design_id"]: (xi, r) for xi, r in ok}
-for d, (txt, (dx, dy)) in lab.items():
-    xi, r = byid[d]
-    ax.annotate(txt, (xi, float(r["Cd"])), xytext=(dx, dy), textcoords="offset points", fontsize=9.8, fontweight="semibold", color=FG,
-                ha="left" if dx >= 0 else "right", va="center",
-                arrowprops=dict(arrowstyle="-", color=FG2, lw=0.7, shrinkA=0, shrinkB=4))
-# date ticks at the first attempt of each day
+        ax.scatter(xi, cd, marker="o", s=66, facecolor="white", edgecolor=FG2, lw=1.8, zorder=5)
+ax.plot([x[val_start] - 0.5] * 2, [ymin, 0.752], color=FG2, lw=1.0, ls=(0, (4, 3)), zorder=1)  # 5 weeks between Nov 4 and Dec 13
+
+def ring(ids, color, pad_x=0.9, pad_y=0.0075):
+    pts = [pos[d] for d in ids]
+    x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
+    y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    ax.add_patch(Ellipse(((x0 + x1) / 2, (y0 + y1) / 2), (x1 - x0) * 1.3 + pad_x * 2, (y1 - y0) * 1.3 + pad_y * 2,
+                         fill=False, ec=color, lw=1.5, ls=(0, (5, 2.5)), zorder=2))
+    return (x0 + x1) / 2, (y0 + y1) / 2, (y1 - y0) * 0.65 + pad_y
+
+def tag(ids, color, text, at, ha="center", va="bottom", anchor=None, w=None):
+    cx, cy, ry = ring(ids, color)
+    ax.annotate(text, xy=anchor or (cx, cy + (ry if va == "bottom" else -ry)), xytext=at, textcoords="data", fontsize=9.6, color=FG, ha=ha, va=va,
+                linespacing=1.38, zorder=8, bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.9),
+                arrowprops=dict(arrowstyle="-", color=color, lw=1.0, shrinkA=2, shrinkB=0, relpos=(0.5, 0.0 if va == "bottom" else 1.0)))
+
+B = lambda t: r"$\bf{" + t.replace(" ", r"\ ").replace("(", r"\left(").replace(")", r"\right)") + "}$"
+tag(["0002", "0009", "0011", "0013", "0025", "0028"], FG2,
+    "Baseline and first optimiser\nbatch, coarse mesh: 0002 baseline,\n0009, 0011, 0013, 0025, 0028\nCd 0.731 to 0.753", (0.6, 0.7215), ha="left", va="top")
+tag(["0043", "0044"], FG2, "0023's shape run again:\n0043 (partial, coarse) and\n0044 (fine mesh)", (7.4, 0.675), ha="left", va="top")
+# the fine-mesh clusters: label above, leader down to the ring
+def above(ids, color, text, at):
+    cx, cy, ry = ring(ids, color)
+    ax.annotate(text, xy=(cx if abs(at[0] - cx) < 1 else cx + (at[0] - cx) * 0.4, cy + ry), xytext=at, fontsize=9.6, color=FG, ha="center", va="top",
+                linespacing=1.38, zorder=8, bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.9),
+                arrowprops=dict(arrowstyle="-", color=color, lw=1.0, shrinkA=2, shrinkB=0))
+above(["0045", "0046", "0047", "0050", "0052", "0053", "0055"], ACC,
+      "Fine-mesh batch 1, Oct 31 to Nov 1\n0045, 0046, 0047, 0050,\n0052, 0053, 0055\nCd 0.683 to 0.705", (14.2, 0.799))
+above(["0060", "0061", "0062", "0063", "0064", "0065"], ACC,
+      "Fine-mesh batch 2, Nov 2\n0060 to 0065\n(6 designs)\nCd 0.686 to 0.709", (22.4, 0.799))
+above(["0067", "0069", "0070", "0071", "0074", "0075"], ACC,
+      "Last optimiser batch, Nov 3 to 4\n0067, 0069, 0070,\n0071, 0074, 0075\nsix different shapes,\nCd 0.695 to 0.701", (29.6, 0.799))
+cx, cy, ry = ring(["0077", "0078", "0079", "0080", "0081", "0082"], IC)
+ax.annotate("Indoor validation batch, Dec 13\n0077 in78, 0078 in25, 0079 OV12,\n0080 OV18, 0081 OV26, 0082 uni11\n0057 layout, only the overlap changed\nCd 0.697 to 0.716",
+            xy=(cx, cy - ry), xytext=(38.4, 0.686), fontsize=9.6, color=FG, ha="right", va="top", linespacing=1.38, zorder=8,
+            bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.9), arrowprops=dict(arrowstyle="-", color=IC, lw=1.0, shrinkA=2, shrinkB=0))
+# single designs worth naming
+def name(d, txt, off, ha="left"):
+    xi, cd = pos[d]
+    ax.annotate(txt, (xi, cd), xytext=off, textcoords="offset points", fontsize=9.8, fontweight="semibold", color=FG, ha=ha, va="center",
+                arrowprops=dict(arrowstyle="-", color=FG2, lw=0.7, shrinkA=0, shrinkB=5), zorder=8)
+name("0005", "0005", (9, 6)); name("0023", "0023", (9, 4))
+name("0049", "0049", (10, 4)); name("0057", "0057, best chute", (-6, 30), ha="right")
+name("0066", "0066: 0049 repeated\nwith a potential-flow start", (-12, 14), ha="right")
+# date ticks at the first run of each day; label only the ones that do not collide
 ticks, labels, last = [], [], None
 for xi, ti in zip(x, t):
-    dd = ti.date()
-    if dd != last and (last is None or (dd - last).days >= 1):
-        ticks.append(xi); labels.append(ti.strftime("%b %-d")); last = dd
-show = {1, 12, 30, 38, 45, 53, 69, 76} | set(val_x[:1])
-ax.set_xticks([xx for xx in ticks if xx in show]); ax.set_xticklabels([l for xx, l in zip(ticks, labels) if xx in show], fontsize=9.5)
+    if ti.date() != last:
+        ticks.append(xi); labels.append(ti.strftime("%b %-d")); last = ti.date()
+keep, lastx = [], -9
+for xi, lb in zip(ticks, labels):
+    if xi - lastx >= 2.5:
+        keep.append((xi, lb)); lastx = xi
 ax.set_xticks(ticks, minor=True); ax.tick_params(axis="x", which="minor", length=3, color=LINE)
-ax.set_xlim(0.5, n + 0.5); ax.set_ylim(ymin, ymax)
-ax.set_xlabel("SimScale attempts in time order (label = date of the first attempt on that day, UTC)", fontsize=10.5)
+ax.set_xticks([k[0] for k in keep]); ax.set_xticklabels([k[1] for k in keep], fontsize=9.5)
+ax.set_xlim(0.4, len(ok) + 0.6); ax.set_ylim(ymin, ymax)
+ax.set_xlabel(f"The {len(ok)} attempts that produced a Cd, in time order (labelled dates are the first run of that day, UTC)", fontsize=10.5)
 ax.set_ylabel("Drag coefficient Cd", fontsize=11)
 ax.grid(axis="y", color=LINE, lw=0.6); ax.tick_params(labelsize=10)
-for s in ("top", "right"):
-    ax.spines[s].set_visible(False)
+for sp in ("top", "right"):
+    ax.spines[sp].set_visible(False)
 ax.legend(handles=[Line2D([], [], marker="o", color=FG2, mfc="white", mec=FG2, mew=1.6, ms=8, ls="", label="coarse mesh"),
                    Line2D([], [], marker="D", color=ACC, mfc=ACC, mec="white", ms=7, ls="", label="fine mesh"),
                    Line2D([], [], marker="s", color=IC, mfc=IC, mec="white", ms=7, ls="", label="indoor validation batch (fine mesh)"),
                    Line2D([], [], marker="^", color="#B26A00", mfc="white", mec="#B26A00", mew=1.6, ms=8, ls="", label="different settings or partial run"),
-                   Line2D([], [], marker="x", color="#8E8E93", ls="", ms=6, mew=1.2, label="no Cd")],
-          loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=5, fontsize=9.6, frameon=False, columnspacing=1.4)
-fig.subplots_adjust(left=0.07, right=0.985, top=0.80, bottom=0.2)
-fig.text(0.045, 0.95, "Every CFD attempt on SimScale, in time order", fontsize=20, fontweight="bold", va="center")
-nok = len(ok)
-fig.text(0.045, 0.895, f"{n} attempts, {nok} produced a Cd. The step down after the switch to the fine mesh is the mesh, not better designs.",
-         fontsize=11, color=FG2, va="center")
-vc = [float(r["Cd"]) for _, r in val_ok]
-fig.text(0.045, 0.858, "The fine-mesh runs span only 0.684 to 0.739. Design 0044 is 0023's shape run again on the fine mesh."
-         + (f" The {len(vc)} validation runs (green squares) land at {min(vc):.3f} to {max(vc):.3f}." if vc else ""),
+                   Line2D([], [], color=FG2, lw=1.3, ls=(0, (5, 2.5)), label="cluster of designs")],
+          loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=5, fontsize=9.6, frameon=False, columnspacing=1.4)
+fig.subplots_adjust(left=0.07, right=0.985, top=0.80, bottom=0.17)
+fig.text(0.045, 0.953, "Every CFD run that produced a Cd, in time order", fontsize=20, fontweight="bold", va="center")
+fig.text(0.045, 0.905, f"{len(ok)} of the {n_all} SimScale attempts gave a Cd; the other {n_all - len(ok)} (mesh failed, diverged, stopped or never ran) are left out. "
+         "Dashed rings mark groups of designs run together.", fontsize=11, color=FG2, va="center")
+fig.text(0.045, 0.868, "The step down after the switch to the fine mesh is the mesh, not better designs: fine-mesh Cd stays between 0.683 and 0.739, and the final batch is flat at 0.70.",
          fontsize=11, color=FG2, va="center")
 for ext in ("png", "pdf"):
     fig.savefig(OUT / f"fig7_cd_over_time.{ext}", dpi=300)
 with open(OUT / "fig7_cd_over_time.csv", "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["order", "timestamp_utc", "design", "outcome", "Cd", "solver settings"])
-    for xi, r in zip(x, runs):
-        w.writerow([xi, r["timestamp_utc"], r["design_id"], r["outcome"], r["Cd"], r["solver_settings"]])
-print("attempts", n, "valid", nok, "fine start index", fine_start + 1)
+    w.writerow(["order", "timestamp_utc", "design", "Cd", "solver settings"])
+    for xi, r in zip(x, ok):
+        w.writerow([xi, r["timestamp_utc"], r["design_id"], r["Cd"], r["solver_settings"]])
+print("runs with a Cd", len(ok), "of", n_all)
