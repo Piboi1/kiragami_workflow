@@ -1,1 +1,7 @@
 Mesh fineness 6 (default 6): more cells, more CPU hours
+batch_20261116_234649_06: running on flow-volume geometry ac378efd-e267-41cd-aa9c-af2079e2a11a
+Resuming design_0077 (SimScale state: ['geometry_id'])
+[design_0077] generating pattern + solid
+[design_0077] rings=28 Aref=73.16 in^2 Uz=-5.161 m/s (Cd for Uz 0.310)
+  meshing: QUEUED 0%
+  meshing: RUNNING 24%
