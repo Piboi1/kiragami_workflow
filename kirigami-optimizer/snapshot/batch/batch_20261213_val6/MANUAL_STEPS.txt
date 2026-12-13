@@ -1,0 +1,21 @@
+Flow volumes for the six approved validation runs (batch batch_20261213_val6).
+
+Do these six geometries only (do NOT do batch_20261116_234649_05 = in40).
+
+For each geometry below: open it in CAD mode, add an External flow volume with a CUSTOM box,
+  X: -25.830 .. +25.830 in    (-0.6561 .. +0.6561 m)
+  Y: -25.830 .. +25.830 in    (-0.6561 .. +0.6561 m)
+  Z: -70.000 .. +31.130 in    (-1.7780 .. +0.7907 m)   (Max Z is the inlet)
+then use 'Delete bodies' to remove the canopy solid (leaving only the Flow region) and save/exit. Do not start a mesh or simulation.
+
+Project: Kiragami_Optimizer -> Geometries
+
+  geometry name                         chute                               indoor/outdoor drop time
+  batch_20261116_234649_06_canopy       in78 (control, uniform 7.8 deg)     1.194 s
+  batch_20261116_234649_04_canopy       in25 (inner 2.5 deg, outer 7.8)     1.164 s
+  batch_20261116_234649_01_canopy       OV12 (outer 12 deg)                 1.122 s
+  batch_20261116_234649_02_canopy       OV18 (outer 18 deg)                 0.975 s
+  batch_20261116_234649_03_canopy       OV26 (outer 26 deg)                 0.925 s
+  batch_20261210_165413_03_canopy       uni11 (uniform 11 deg)              1.108 s
+
+Run command once all six are saved:  python main.py run-batch --batch batch_20261213_val6 --max-core-hours 9 --batch-core-hours 54 --skip-estimate-check --mesh-fineness 6
