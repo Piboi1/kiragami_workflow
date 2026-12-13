@@ -1,9 +1,9 @@
 """Two poster figures from the project's Google Sheet export (runs tab) and the drop-test trials.
 
-  fig6_cfd_vs_drop_tests   simulated Cd against the Cd equivalent from the drop tests, with the error of the CFD in %
+  fig6a/fig6b_*_validation  simulated Cd against the Cd equivalent from the drop tests, with the error of the CFD in %
   fig7_cd_over_time        every SimScale attempt in time order, with the Cd of the ones that finished
 
-Usage: python validation_and_trend_figures.py OUTDIR
+Usage: python validation_and_trend_figures.py OUTDIR (fig6a indoor and fig6b outdoor validation, fig7 Cd over time)
 Inputs: data/sheet_runs_snapshot_*.csv (the `runs` tab), data/drop_tests.csv.
 """
 
@@ -72,80 +72,107 @@ for r in rows:
 for r in irows:
     r["e_raw"] = (r["cfd"] / r["drop"] - 1) * 100
 
-fig = plt.figure(figsize=(13, 8.2))
-fig.text(0.04, 0.955, "The CFD does not predict the size of the drop-test drag", fontsize=21, fontweight="bold", va="center")
-fig.text(0.04, 0.913, "Simulated Cd against the Cd equivalent of the measured fall speed: %d designs, 3 dropped outdoors and %d indoors." % (len(rows) + len(irows), len(irows)),
-         fontsize=11.5, color=FG2, va="center")
-ax = fig.add_axes([0.065, 0.2, 0.40, 0.64])
-lim = (0.2, 0.85)
-ax.plot(lim, lim, color=FG2, lw=1.2, ls=(0, (4, 3)))
-ax.fill_between(lim, [lim[0] * 0.9, lim[1] * 0.9], [lim[0] * 1.1, lim[1] * 1.1], color="#EAF2FB", lw=0)
+from matplotlib.patches import Patch
+IC = "#1B7F5C"  # indoor chutes: green, a triangle marker and a text label (never colour alone)
 cols = {"0057": ACC, "0049": PUR, "0065": RED}
 mk = {"0057": "o", "0049": "s", "0065": "D"}
+off = {"0057": (-0.015, -0.035), "0049": (0.016, -0.02), "0065": (0.02, 0.0)}
+ioff = {"in78": (-0.014, 0.012), "in25": (-0.014, -0.004), "OV12": (-0.014, 0.010), "uni11": (-0.014, -0.012), "OV18": (-0.014, 0.0), "OV26": (-0.014, 0.0)}
+SRC = ("Drop Cd = 2mg / (ρ v² A) at terminal speed, with v = timed distance / mean fall time, m = 23.8 g, ρ = 1.196 kg/m³ and A = the CFD reference area of each design.\n"
+       "± is one standard error. CFD error = CFD Cd / drop Cd − 1. The shaded band is ±10%.")
+
+
+def parity(ax, lim):
+    ax.plot(lim, lim, color=FG2, lw=1.2, ls=(0, (4, 3)))
+    ax.fill_between(lim, [lim[0] * 0.9, lim[1] * 0.9], [lim[0] * 1.1, lim[1] * 1.1], color="#EAF2FB", lw=0)
+    ax.set_xlim(lim); ax.set_ylim(lim); ax.set_aspect("equal")
+    ax.set_xlabel("Simulated Cd (CFD)", fontsize=11, labelpad=6); ax.set_ylabel("Cd equivalent from the drop test", fontsize=11)
+    ax.grid(color=LINE, lw=0.6); ax.tick_params(labelsize=10)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+
+
+def frame(title, sub):
+    fig = plt.figure(figsize=(12.4, 7.4))
+    fig.text(0.045, 0.945, title, fontsize=20, fontweight="bold", va="center")
+    fig.text(0.045, 0.893, sub, fontsize=11.5, color=FG2, va="center")
+    return fig
+
+
+def save(fig, name):
+    for ext in ("png", "pdf"):
+        fig.savefig(OUT / f"{name}.{ext}", dpi=300)
+    plt.close(fig)
+
+
+# ---- 6a: indoor session -------------------------------------------------------------------------
+mean_abs = np.mean([abs(r["e_raw"]) for r in irows])
+fig = frame("Indoor drops: the CFD is right for small overlaps and too draggy for large ones",
+            "Simulated Cd against the Cd equivalent of the measured fall speed, six chutes timed over 3.962 m indoors.")
+ax = fig.add_axes([0.075, 0.225, 0.43, 0.59])
+parity(ax, (0.4, 0.8))
+for r in irows:
+    ax.errorbar(r["cfd"], r["drop"], yerr=r["err"], fmt="^", color=IC, ms=10, mfc=IC, mec="white", mew=1.2, capsize=4, lw=1.6, zorder=5)
+    dx, dy = ioff[r["id"]]
+    ax.text(r["cfd"] + dx, r["drop"] + dy, r["id"], fontsize=10.5, fontweight="semibold", color=IC, va="center", ha="right")
+ax.legend(handles=[Line2D([], [], marker="^", color=IC, mfc=IC, mec="white", ms=9, ls="", label="indoor chute (label beside each point)"),
+                   Line2D([], [], color=FG2, lw=1.2, ls=(0, (4, 3)), label="CFD equals the drop test"),
+                   Patch(facecolor="#EAF2FB", label="within ±10%")], loc="upper left", fontsize=9.8, frameon=False, handletextpad=0.5)
+tx = 0.55
+xs = [tx, tx + 0.17, tx + 0.255, tx + 0.355]
+fig.text(tx, 0.79, "CFD error against the drop test", fontsize=12.5, fontweight="bold", va="center")
+for x, h in zip(xs, ["Chute", "CFD Cd", "Drop Cd", "CFD error"]):
+    fig.text(x, 0.735, h, fontsize=9.8, color=FG2, fontweight="medium", va="center")
+for i, r in enumerate(irows):
+    y = 0.675 - 0.058 * i
+    fig.text(xs[0], y, f"{r['id']}  {r['overlap']}", fontsize=10.5, fontweight="semibold", color=IC, va="center")
+    fig.text(xs[1], y, f"{r['cfd']:.3f}", fontsize=10.5, va="center")
+    fig.text(xs[2], y, f"{r['drop']:.2f} ± {r['err']:.2f}", fontsize=10.5, va="center")
+    fig.text(xs[3], y, ("0%" if round(r["e_raw"]) == 0 else f"{r['e_raw']:+.0f}%"), fontsize=10.5, fontweight="semibold", va="center")
+fig.text(tx, 0.675 - 0.058 * 6 - 0.01,
+         f"Mean absolute CFD error {mean_abs:.0f}%. The CFD Cd stays at 0.70 to 0.72 while the\n"
+         "measured drag falls as the overlap grows: −4% to +11% up to 12°, then\n41% and 55% at 18° and 26°.",
+         fontsize=10.2, color=FG2, va="top", linespacing=1.5)
+fig.text(0.045, 0.055, SRC + "\nIndoor chutes with fewer than 5 trials (OV18, OV26) use the pooled indoor sd of 0.032 s. The CFD inlet speed (about 5.2 m/s) differs from the indoor fall speeds\n"
+         "(3.4 to 4.3 m/s); Cd is dimensionless so the comparison stands, but the CFD is rigid and cannot over-open.",
+         fontsize=8.8, color=FG2, va="center", linespacing=1.5)
+save(fig, "fig6a_indoor_validation")
+
+# ---- 6b: outdoor session ------------------------------------------------------------------------
+fig = frame("Outdoor drops: the CFD flags the worst chute but badly underestimates its drop",
+            "Simulated Cd against the Cd equivalent of the measured fall speed, three chutes timed over 4.937 m outdoors.")
+ax = fig.add_axes([0.075, 0.225, 0.43, 0.59])
+parity(ax, (0.2, 0.85))
 for r in rows:
     c, m = cols[r["id"]], mk[r["id"]]
-    ax.errorbar(r["cfd"], r["drop"], yerr=r["err"], fmt=m, color=c, ms=9, mfc=c, mec="white", mew=1.2, capsize=4, lw=1.6, zorder=4)
-    ax.errorbar(r["cfd"], r["drop_in"], yerr=r["err_in"], fmt=m, color=c, ms=8, mfc="white", mec=c, mew=1.6, capsize=3, lw=1.0, alpha=0.8, zorder=3)
-off = {"0057": (-0.075, -0.035), "0049": (0.016, -0.02), "0065": (0.02, 0.0)}
-for r in rows:
+    ax.errorbar(r["cfd"], r["drop"], yerr=r["err"], fmt=m, color=c, ms=10, mfc=c, mec="white", mew=1.2, capsize=4, lw=1.6, zorder=4)
+    ax.errorbar(r["cfd"], r["drop_in"], yerr=r["err_in"], fmt=m, color=c, ms=8, mfc="white", mec=c, mew=1.6, capsize=3, lw=1.0, alpha=0.85, zorder=3)
     dx, dy = off[r["id"]]
-    ax.text(r["cfd"] + dx, r["drop"] + dy, r["id"], fontsize=10.5, fontweight="semibold", color=cols[r["id"]], va="center")
-IC = "#1B7F5C"  # indoor chutes: one colour, a triangle marker, and a text label (never colour alone)
-for r in irows:
-    ax.errorbar(r["cfd"], r["drop"], yerr=r["err"], fmt="^", color=IC, ms=9, mfc=IC, mec="white", mew=1.2, capsize=4, lw=1.6, zorder=5)
-ioff = {"in78": (-0.014, 0.012), "in25": (-0.014, -0.004), "OV12": (-0.014, 0.010), "uni11": (-0.014, -0.012), "OV18": (-0.014, 0.0), "OV26": (-0.014, 0.0)}
-for r in irows:
-    dx, dy = ioff.get(r["id"], (-0.014, 0.0))
-    ax.text(r["cfd"] + dx, r["drop"] + dy, r["id"], fontsize=10, fontweight="semibold", color=IC, va="center", ha="right")
-ax.set_xlim(lim); ax.set_ylim(lim); ax.set_aspect("equal")
-ax.set_xlabel("Simulated Cd (CFD)", fontsize=11, labelpad=6); ax.set_ylabel("Cd equivalent from the drop test", fontsize=11)
-ax.grid(color=LINE, lw=0.6); ax.tick_params(labelsize=10)
-for s in ("top", "right"):
-    ax.spines[s].set_visible(False)
-from matplotlib.patches import Patch
-ax.legend(handles=[Line2D([], [], marker="o", color=FG, mfc=FG, mec="white", ms=8, ls="", label="outdoor session (4.937 m)"),
-                   Line2D([], [], marker="o", color=FG, mfc="white", mec=FG, mew=1.6, ms=8, ls="", label="outdoor, rescaled to indoor"),
-                   Line2D([], [], marker="^", color=IC, mfc=IC, mec="white", ms=9, ls="", label="indoor session (3.962 m)"),
+    ax.text(r["cfd"] + dx, r["drop"] + dy, r["id"], fontsize=10.5, fontweight="semibold", color=c, va="center", ha=("right" if dx < 0 else "left"))
+ax.legend(handles=[Line2D([], [], marker="o", color=FG, mfc=FG, mec="white", ms=8, ls="", label="as measured outdoors (filled)"),
+                   Line2D([], [], marker="o", color=FG, mfc="white", mec=FG, mew=1.6, ms=8, ls="", label="rescaled to the indoor session (hollow)"),
                    Line2D([], [], color=FG2, lw=1.2, ls=(0, (4, 3)), label="CFD equals the drop test"),
-                   Patch(facecolor="#EAF2FB", label="within ±10%")],
-          loc="upper left", fontsize=9.5, frameon=False, handletextpad=0.5)
-# table
-tx = 0.52
-hdr = ["Design", "CFD Cd", "Drop Cd", "CFD error"]
-xs = [tx, tx + 0.15, tx + 0.225, tx + 0.325]
-def head_row(y0, title):
-    fig.text(tx, y0, title, fontsize=11, fontweight="bold", va="center")
-    for x, h in zip(xs, hdr):
-        fig.text(x, y0 - 0.034, h, fontsize=9.8, color=FG2, fontweight="medium", va="center")
-def val_row(y, label, color, cfd, drop, err, e):
-    fig.text(xs[0], y, label, fontsize=10.2, fontweight="semibold", color=color, va="center")
-    fig.text(xs[1], y, f"{cfd:.3f}", fontsize=10.2, va="center")
-    fig.text(xs[2], y, f"{drop:.2f} ± {err:.2f}", fontsize=10.2, va="center")
-    fig.text(xs[3], y, ("0%" if round(e) == 0 else f"{e:+.0f}%"), fontsize=10.2, fontweight="semibold", va="center")
-y0 = 0.83
-head_row(y0, "Outdoor session, timed over 4.937 m")
+                   Patch(facecolor="#EAF2FB", label="within ±10%")], loc="upper left", fontsize=9.8, frameon=False, handletextpad=0.5)
+xs = [tx, tx + 0.158, tx + 0.232, tx + 0.318, tx + 0.395]
+fig.text(tx, 0.79, "CFD error against the drop test", fontsize=12.5, fontweight="bold", va="center")
+for x, h in zip(xs, ["Chute", "CFD Cd", "Drop Cd", "CFD error", "Rescaled"]):
+    fig.text(x, 0.735, h, fontsize=9.8, color=FG2, fontweight="medium", va="center")
 for i, r in enumerate(rows):
-    y = y0 - 0.075 - 0.036 * i
-    val_row(y, f"{r['id']}  {r['role']}", cols[r["id"]], r["cfd"], r["drop"], r["err"], r["e_raw"])
-    fig.text(tx + 0.405, y, f"{r['e_in']:+.0f}%".replace("+0%", "0%").replace("-0%", "0%"), fontsize=10.2, color=FG2, va="center")
-fig.text(tx + 0.405, y0 - 0.034, "if rescaled", fontsize=9.8, color=FG2, fontweight="medium", va="center")
-y1 = y0 - 0.075 - 0.036 * 3 - 0.07
-head_row(y1, "Indoor session, timed over 3.962 m")
-for i, r in enumerate(irows):
-    y = y1 - 0.075 - 0.036 * i
-    val_row(y, f"{r['id']}  {r['overlap']}", IC, r["cfd"], r["drop"], r["err"], r["e_raw"])
-mean_abs = np.mean([abs(r["e_raw"]) for r in irows])
-fig.text(tx, y1 - 0.075 - 0.036 * len(irows) - 0.035, f"Indoor chutes: mean absolute CFD error {mean_abs:.0f}%.\n"
-         "The CFD Cd stays at 0.70 to 0.72 while the measured drag falls as\nthe overlap grows: error −4% to +11% up to 12°, then 41% and 55% at 18° and 26°.",
+    y = 0.675 - 0.058 * i
+    c = cols[r["id"]]
+    fig.text(xs[0], y, f"{r['id']}  {r['role']}", fontsize=10.5, fontweight="semibold", color=c, va="center")
+    fig.text(xs[1], y, f"{r['cfd']:.3f}", fontsize=10.5, va="center")
+    fig.text(xs[2], y, f"{r['drop']:.2f} ± {r['err']:.2f}", fontsize=10.5, va="center")
+    fig.text(xs[3], y, f"{r['e_raw']:+.0f}%", fontsize=10.5, fontweight="semibold", va="center")
+    fig.text(xs[4], y, ("0%" if round(r["e_in"]) == 0 else f"{r['e_in']:+.0f}%"), fontsize=10.5, color=FG2, va="center")
+fig.text(tx, 0.675 - 0.058 * 3 - 0.01,
+         "0057 and 0049 are within error of each other. The CFD gives 0065 the lowest\n"
+         "Cd of the three, but only 0.03 lower, while the drop test puts it 0.3 lower:\n+125% error as measured, +85% after rescaling to the indoor session.",
          fontsize=10.2, color=FG2, va="top", linespacing=1.5)
-fig.text(0.04, 0.062, "Drop Cd = 2mg / (ρ v² A) at terminal speed, with v = timed distance / mean fall time, m = 23.8 g, ρ = 1.196 kg/m³ and A = the CFD reference area of each\n"
-         "design. ± is one standard error (indoor chutes with fewer than 5 trials use the pooled indoor sd of 0.032 s). CFD error = CFD Cd / drop Cd − 1. The CFD inlet speed\n"
-         "(about 5.2 m/s) differs from the indoor fall speeds (3.4–4.3 m/s); Cd is dimensionless so the comparison stands, but the CFD is rigid and cannot over-open.\n"
-         "Rescaling multiplies the outdoor Cd by %.2f so the outdoor plateau chutes match the indoor ones; it assumes they perform alike in both sessions." % SCALE,
-         fontsize=8.6, color=FG2, va="center", linespacing=1.5)
-for ext in ("png", "pdf"):
-    fig.savefig(OUT / f"fig6_cfd_vs_drop_tests.{ext}", dpi=300)
-plt.close(fig)
+fig.text(0.045, 0.055, SRC + "\nRescaling multiplies the outdoor Cd by %.2f so the outdoor plateau chutes match the indoor ones; it assumes they perform alike in both sessions, so 0057 and 0049\n"
+         "agree with the CFD by construction. Only three outdoor designs have both a CFD result and a drop test." % SCALE,
+         fontsize=8.8, color=FG2, va="center", linespacing=1.5)
+save(fig, "fig6b_outdoor_validation")
 with open(OUT / "fig6_cfd_vs_drop_tests.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["design", "role / overlap", "session", "CFD Cd", "mean fall time (s)", "trials", "drop Cd (own session)", "+- (1 s.e.)",
