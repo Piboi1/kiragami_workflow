@@ -3,7 +3,7 @@
   "designs": [
     {
       "name": "batch_20261116_234649_06",
-      "canopy_name": "batch_20261116_234649_06_canopy",
+      "canopy_name": "2026-12-13_01",
       "x": null,
       "params": {
         "PARACHUTE_DIAMETER": 10.0,
@@ -60,7 +60,7 @@
     },
     {
       "name": "batch_20261116_234649_04",
-      "canopy_name": "batch_20261116_234649_04_canopy",
+      "canopy_name": "2026-12-13_02",
       "x": null,
       "params": {
         "PARACHUTE_DIAMETER": 10.0,
@@ -117,7 +117,7 @@
     },
     {
       "name": "batch_20261116_234649_01",
-      "canopy_name": "batch_20261116_234649_01_canopy",
+      "canopy_name": "2026-12-13_03",
       "x": null,
       "params": {
         "PARACHUTE_DIAMETER": 10.0,
@@ -174,7 +174,7 @@
     },
     {
       "name": "batch_20261116_234649_02",
-      "canopy_name": "batch_20261116_234649_02_canopy",
+      "canopy_name": "2026-12-13_04",
       "x": null,
       "params": {
         "PARACHUTE_DIAMETER": 10.0,
@@ -231,7 +231,7 @@
     },
     {
       "name": "batch_20261116_234649_03",
-      "canopy_name": "batch_20261116_234649_03_canopy",
+      "canopy_name": "2026-12-13_05",
       "x": null,
       "params": {
         "PARACHUTE_DIAMETER": 10.0,
@@ -288,7 +288,7 @@
     },
     {
       "name": "batch_20261210_165413_03",
-      "canopy_name": "batch_20261210_165413_03_canopy",
+      "canopy_name": "2026-12-13_06",
       "x": null,
       "params": {
         "PARACHUTE_DIAMETER": 10.0,
