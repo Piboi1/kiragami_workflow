@@ -201,9 +201,18 @@ bad = [(xi, r) for xi, r in zip(x, runs) if r["outcome"] != "valid"]
 ax.scatter([xi for xi, _ in bad], [yfail] * len(bad), marker="x", s=26, color="#8E8E93", lw=1.2, zorder=3)
 ax.text(1, yfail + 0.0095, f"{len(bad)} attempts gave no Cd (mesh failed, diverged, stopped or never ran)", fontsize=9.5, color=FG2, va="center")
 special = lambda r: "partial" in r["solver_settings"] or "potential-flow" in r["solver_settings"]
+VAL_FROM = "2026-12-13"  # the indoor validation batch (six chutes) was run on this day
+is_val = lambda r: r["timestamp_utc"][:10] >= VAL_FROM
+val_x = [xi for xi, r in zip(x, runs) if is_val(r)]
+val_ok = [(xi, r) for xi, r in ok if is_val(r)]
+if val_x:  # a break in the time axis: the earlier attempts ended on Nov 4
+    ax.plot([val_x[0] - 0.5] * 2, [ymin, ymax - 0.036], color=FG2, lw=1.0, ls=(0, (4, 3)), zorder=1)
+    ax.text(n + 0.4, ymax - 0.004, "5 weeks later, Dec 13:\nindoor validation batch", fontsize=9.5, color=IC, va="top", ha="right", fontweight="semibold", linespacing=1.3)
 for xi, r in ok:
     cd = float(r["Cd"]); fine = "fineness 6" in r["solver_settings"]
-    if special(r):
+    if is_val(r):
+        ax.scatter(xi, cd, marker="s", s=58, color=IC, edgecolor="white", lw=0.8, zorder=6)
+    elif special(r):
         ax.scatter(xi, cd, marker="^", s=70, facecolor="white", edgecolor="#B26A00", lw=1.8, zorder=5)
     elif fine:
         ax.scatter(xi, cd, marker="D", s=52, color=ACC, edgecolor="white", lw=0.8, zorder=5)
@@ -224,7 +233,7 @@ for xi, ti in zip(x, t):
     dd = ti.date()
     if dd != last and (last is None or (dd - last).days >= 1):
         ticks.append(xi); labels.append(ti.strftime("%b %-d")); last = dd
-show = {1, 12, 30, 38, 45, 53, 69, 76}
+show = {1, 12, 30, 38, 45, 53, 69, 76} | set(val_x[:1])
 ax.set_xticks([xx for xx in ticks if xx in show]); ax.set_xticklabels([l for xx, l in zip(ticks, labels) if xx in show], fontsize=9.5)
 ax.set_xticks(ticks, minor=True); ax.tick_params(axis="x", which="minor", length=3, color=LINE)
 ax.set_xlim(0.5, n + 0.5); ax.set_ylim(ymin, ymax)
@@ -235,15 +244,18 @@ for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 ax.legend(handles=[Line2D([], [], marker="o", color=FG2, mfc="white", mec=FG2, mew=1.6, ms=8, ls="", label="coarse mesh"),
                    Line2D([], [], marker="D", color=ACC, mfc=ACC, mec="white", ms=7, ls="", label="fine mesh"),
+                   Line2D([], [], marker="s", color=IC, mfc=IC, mec="white", ms=7, ls="", label="indoor validation batch (fine mesh)"),
                    Line2D([], [], marker="^", color="#B26A00", mfc="white", mec="#B26A00", mew=1.6, ms=8, ls="", label="different settings or partial run"),
                    Line2D([], [], marker="x", color="#8E8E93", ls="", ms=6, mew=1.2, label="no Cd")],
-          loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=4, fontsize=10, frameon=False)
+          loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=5, fontsize=9.6, frameon=False, columnspacing=1.4)
 fig.subplots_adjust(left=0.07, right=0.985, top=0.80, bottom=0.2)
 fig.text(0.045, 0.95, "Every CFD attempt on SimScale, in time order", fontsize=20, fontweight="bold", va="center")
 nok = len(ok)
 fig.text(0.045, 0.895, f"{n} attempts, {nok} produced a Cd. The step down after the switch to the fine mesh is the mesh, not better designs.",
          fontsize=11, color=FG2, va="center")
-fig.text(0.045, 0.858, "The fine-mesh runs span only 0.684 to 0.739. Design 0044 is 0023's shape run again on the fine mesh.",
+vc = [float(r["Cd"]) for _, r in val_ok]
+fig.text(0.045, 0.858, "The fine-mesh runs span only 0.684 to 0.739. Design 0044 is 0023's shape run again on the fine mesh."
+         + (f" The {len(vc)} validation runs (green squares) land at {min(vc):.3f} to {max(vc):.3f}." if vc else ""),
          fontsize=11, color=FG2, va="center")
 for ext in ("png", "pdf"):
     fig.savefig(OUT / f"fig7_cd_over_time.{ext}", dpi=300)

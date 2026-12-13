@@ -84,3 +84,9 @@ order,timestamp_utc,design,outcome,Cd,solver settings
 83,2026-11-04T01:00:47+00:00,design_0074,valid,0.698659,fineness 6; 500 it; default numerics
 84,2026-11-04T01:22:31+00:00,design_0075,valid,0.697037,fineness 6; 500 it; default numerics
 85,2026-11-04T01:25:08+00:00,design_0076,mesh failed,,fineness 6; 500 it; default numerics
+86,2026-12-13T20:35:42+00:00,design_0077,valid,0.71472,fineness 6; 500 it; default numerics
+87,2026-12-13T20:57:22+00:00,design_0078,valid,0.715245,fineness 6; 500 it; default numerics
+88,2026-12-13T21:19:35+00:00,design_0079,valid,0.714629,fineness 6; 500 it; default numerics
+89,2026-12-13T22:02:37+00:00,design_0080,valid,0.705673,fineness 6; 500 it; default numerics
+90,2026-12-13T22:24:37+00:00,design_0081,valid,0.697652,fineness 6; 500 it; default numerics
+91,2026-12-13T22:45:52+00:00,design_0082,valid,0.716497,fineness 6; 500 it; default numerics
