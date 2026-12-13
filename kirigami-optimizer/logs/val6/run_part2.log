@@ -1,0 +1,6 @@
+mesh fineness 6
+pending: design_0081 ['estimated_core_hours', 'geometry_id', 'mesh_bad_tets', 'mesh_core_hours', 'mesh_id', 'mesh_max_runtime_s', 'run_id', 'run_max_runtime_s', 'simulation_id']
+Resuming design_0081 (SimScale state: ['estimated_core_hours', 'geometry_id', 'mesh_bad_tets', 'mesh_core_hours', 'mesh_id', 'mesh_max_runtime_s', 'run_id', 'run_max_runtime_s', 'simulation_id'])
+[design_0081] generating pattern + solid
+[design_0081] rings=28 Aref=73.16 in^2 Uz=-5.189 m/s (Cd for Uz 0.307)
+  simulation run: RUNNING 66%
