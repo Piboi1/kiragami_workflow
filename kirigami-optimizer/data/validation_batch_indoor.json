@@ -1,0 +1,107 @@
+[
+  {
+    "design_id": "design_0077",
+    "label": "in78",
+    "role": "Uniform 7.8\u00b0, baseline layout",
+    "overlap": "7.8\u00b0 inner/outer",
+    "cd": 0.7147197479368239,
+    "reference_area_in2": 73.1610588279817,
+    "mass_kg": 0.023800306093231232,
+    "trials_s": [
+      1.15,
+      1.22,
+      1.25,
+      1.19,
+      1.16,
+      1.18,
+      1.17,
+      1.18
+    ],
+    "status": "ok",
+    "core_hours": 4.2475
+  },
+  {
+    "design_id": "design_0078",
+    "label": "in25",
+    "role": "Inner 2.5\u00b0, outer 7.8\u00b0",
+    "overlap": "2.5\u00b0 \u2192 7.8\u00b0",
+    "cd": 0.715244797465606,
+    "reference_area_in2": 73.1610588279817,
+    "mass_kg": 0.023800306093231232,
+    "trials_s": [
+      1.2,
+      1.18,
+      1.13,
+      1.17,
+      1.14
+    ],
+    "status": "ok",
+    "core_hours": 3.7808333333333333
+  },
+  {
+    "design_id": "design_0079",
+    "label": "OV12",
+    "role": "Outer overlap 12\u00b0",
+    "overlap": "outer 12\u00b0",
+    "cd": 0.71462935111238,
+    "reference_area_in2": 73.16102743707178,
+    "mass_kg": 0.023800306093231232,
+    "trials_s": [
+      1.14,
+      1.12,
+      1.1,
+      1.15,
+      1.1
+    ],
+    "status": "ok",
+    "core_hours": 4.3025
+  },
+  {
+    "design_id": "design_0080",
+    "label": "OV18",
+    "role": "Outer overlap 18\u00b0",
+    "overlap": "outer 18\u00b0",
+    "cd": 0.7056726653477361,
+    "reference_area_in2": 73.16090049120498,
+    "mass_kg": 0.023800306093231232,
+    "trials_s": [
+      0.98,
+      0.97
+    ],
+    "status": "ok",
+    "core_hours": 4.266111111111111
+  },
+  {
+    "design_id": "design_0081",
+    "label": "OV26",
+    "role": "Outer overlap 26\u00b0",
+    "overlap": "outer 26\u00b0",
+    "cd": 0.69765193271667,
+    "reference_area_in2": 73.16075680731421,
+    "mass_kg": 0.023800306093231232,
+    "trials_s": [
+      0.91,
+      0.94
+    ],
+    "status": "ok",
+    "core_hours": 3.976111111111111
+  },
+  {
+    "design_id": "design_0082",
+    "label": "uni11",
+    "role": "Uniform 11\u00b0",
+    "overlap": "11\u00b0 inner/outer",
+    "cd": 0.7164969414927701,
+    "reference_area_in2": 73.16104410838402,
+    "mass_kg": 0.023800306093231232,
+    "trials_s": [
+      1.11,
+      1.09,
+      1.11,
+      1.08,
+      1.15
+    ],
+    "status": "ok",
+    "core_hours": 4.169722222222222
+  }
+]

@@ -1,4 +1,10 @@
-design,role,CFD Cd,mean fall time (s),trials,drop Cd outdoors,+- (1 s.e.),CFD error % (outdoors),drop Cd indoor-scaled,+- (1 s.e.),CFD error % (indoor-scaled)
-0057,Best chute,0.7154,1.342,5,0.611,0.058,17.0,0.744,0.071,-3.8
-0049,Close second,0.7312,1.334,5,0.603,0.028,21.2,0.734,0.034,-0.4
-0065,Worst chute,0.6867,0.946,5,0.305,0.029,125.0,0.371,0.035,84.9
+design,role / overlap,session,CFD Cd,mean fall time (s),trials,drop Cd (own session),+- (1 s.e.),CFD error % (own session),drop Cd outdoor chute rescaled to indoor,CFD error % (rescaled)
+0057,Best chute,outdoor 4.937 m,0.7154,1.342,5,0.611,0.058,17.0,0.744,-3.8
+0049,Close second,outdoor 4.937 m,0.7312,1.334,5,0.603,0.028,21.2,0.734,-0.4
+0065,Worst chute,outdoor 4.937 m,0.6867,0.946,5,0.305,0.029,125.0,0.371,84.9
+in78,7.8° inner/outer,indoor 3.962 m,0.7147,1.188,8,0.743,0.015,-3.8,,
+in25,2.5° → 7.8°,indoor 3.962 m,0.7152,1.164,5,0.714,0.016,0.2,,
+OV12,outer 12°,indoor 3.962 m,0.7146,1.122,5,0.663,0.012,7.7,,
+uni11,11° inner/outer,indoor 3.962 m,0.7165,1.108,5,0.647,0.014,10.8,,
+OV18,outer 18°,indoor 3.962 m,0.7057,0.975,2,0.501,0.023,40.9,,
+OV26,outer 26°,indoor 3.962 m,0.6977,0.925,2,0.451,0.022,54.7,,

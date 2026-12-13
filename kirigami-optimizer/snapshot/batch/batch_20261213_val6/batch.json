@@ -56,7 +56,11 @@
         ]
       ],
       "volume_in3": 0.506242492706077,
-      "projected_diameter_in": 9.651505231541963
+      "projected_diameter_in": 9.651505231541963,
+      "design_id": "design_0077",
+      "status": "ok",
+      "cd": 0.7147197479368239,
+      "flow_volume_geometry_id": "ac378efd-e267-41cd-aa9c-af2079e2a11a"
     },
     {
       "name": "batch_20261116_234649_04",
@@ -113,7 +117,11 @@
         ]
       ],
       "volume_in3": 0.5054014158563591,
-      "projected_diameter_in": 9.651505231541963
+      "projected_diameter_in": 9.651505231541963,
+      "design_id": "design_0078",
+      "status": "ok",
+      "cd": 0.715244797465606,
+      "flow_volume_geometry_id": "2db822f0-bf46-4a1d-83e4-cdeaeef1eced"
     },
     {
       "name": "batch_20261116_234649_01",
@@ -170,7 +178,11 @@
         ]
       ],
       "volume_in3": 0.5007157315738854,
-      "projected_diameter_in": 9.651503160976223
+      "projected_diameter_in": 9.651503160976223,
+      "design_id": "design_0079",
+      "status": "ok",
+      "cd": 0.71462935111238,
+      "flow_volume_geometry_id": "0c9a7685-473d-48ef-81f8-b5ca699b1fef"
     },
     {
       "name": "batch_20261116_234649_02",
@@ -227,7 +239,11 @@
         ]
       ],
       "volume_in3": 0.4966520314282275,
-      "projected_diameter_in": 9.651494787536093
+      "projected_diameter_in": 9.651494787536093,
+      "design_id": "design_0080",
+      "status": "ok",
+      "cd": 0.7056726653477361,
+      "flow_volume_geometry_id": "976adbfc-7e37-4ffc-a6df-7c8633e5a583"
     },
     {
       "name": "batch_20261116_234649_03",
@@ -284,7 +300,10 @@
         ]
       ],
       "volume_in3": 0.49265785186420114,
-      "projected_diameter_in": 9.651485310035172
+      "projected_diameter_in": 9.651485310035172,
+      "design_id": "design_0081",
+      "status": "ok",
+      "cd": 0.69765193271667
     },
     {
       "name": "batch_20261210_165413_03",
@@ -341,7 +360,11 @@
         ]
       ],
       "volume_in3": 0.5023134482570274,
-      "projected_diameter_in": 9.651504260627357
+      "projected_diameter_in": 9.651504260627357,
+      "design_id": "design_0082",
+      "status": "ok",
+      "cd": 0.7164969414927701,
+      "flow_volume_geometry_id": "62c070ba-1bef-46c0-938b-4c05c5a91d3c"
     }
   ]
 }

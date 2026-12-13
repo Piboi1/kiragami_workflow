@@ -538,3 +538,18 @@ Indoor, 13 ft timed segment, uniform overlap on the 0057 layout (28 rings, 4 cut
 - **A straight line through all six chutes** has slope -0.0128 +- 0.0038 s per deg (expected -0.038). A flat-then-falling hinge fits no better than the line (RSS 0.0298 vs 0.0297); with three levels at 11 to 13 deg the data are better described as a step: 7.8 to 9 deg about 1.174 s, 11 to 13 deg about 1.115 s, 10 deg between.
 - **Consequences.** The 19 to 21 deg paper-like cutoff for uniform overlap (section 30) rested on the straight line and should be treated as lower-confidence: the uniform chutes at 13 deg are 0.25 s above the paper-like reference (0.876 s), not close to it. The earlier outer-overlap result (12 deg outer, inner 4 to 7.8, 1.122 s) matches the uniform 12 deg chute (1.110 s), so one outer overlap level gives about the same time whatever the inner overlap. The Cd equivalents here drop from 0.71 to 0.63, about 11%.
 - **Recommendation supported by the data:** 9 deg is the largest uniform overlap that still performs like the plateau, which is the sense in which it is the reasonable choice; 7.8 deg is no better. A choice between 9 and 10 deg needs more trials (difference 1.4 standard errors). The data do not say whether more stretch itself helps, because no stretch heights were measured.
+
+## 37. Validation batch: six indoor chutes simulated (2026-12-13)
+
+Only 4 of the 44 dropped chutes had been modelled and none of the indoor ones, so six indoor chutes were run (fineness 6, 500 iterations, 9 CPU h cap each; geometries renamed `2026-12-13_01` to `_06`). All six finished, 25.5 CPU h in total (about 4.2 each; batch cap 54). Record: `snapshot/batch/batch_20261213_val6/`, `snapshot/ledger_20261213.json`, logs in `logs/val6/` (`run_part1.log`, `run_part2.log`). The first process was stopped at the 30 min background limit while OV26 was running; a first restart started a duplicate OV26 simulation by mistake (stopped during meshing, an empty `design_0082` simulation remains in the SimScale project), and the original run was then resumed from restored state and finished normally.
+
+| Chute | Design | CFD Cd | Indoor drop Cd | CFD error |
+|---|---|---|---|---|
+| in78 (uniform 7.8 deg) | design_0077 | 0.715 | 0.74 | -4% |
+| in25 (inner 2.5, outer 7.8) | design_0078 | 0.715 | 0.71 | 0% |
+| OV12 | design_0079 | 0.715 | 0.66 | +8% |
+| uni11 | design_0082 | 0.716 | 0.65 | +11% |
+| OV18 | design_0080 | 0.706 | 0.50 | +41% |
+| OV26 | design_0081 | 0.698 | 0.45 | +55% |
+
+Reading: the rigid CFD barely responds to the overlap angle (Cd 0.70 to 0.72), while the measured drag falls steadily, so the error is within about 10% up to 12 deg and 41 to 55% at 18 to 26 deg. This agrees with the earlier finding (0065) that the CFD cannot capture over-opening. Drop Cd uses 3.962 m, m = 23.8 g, the run's reference area, and the pooled indoor sd of 0.032 s for chutes with fewer than 5 trials (OV18, OV26 have 2). The CFD inlet speed (about 5.2 m/s) differs from the indoor fall speeds (3.4 to 4.3 m/s); Cd is dimensionless so the comparison is kept, with a footnote. Figure: `exports/poster_figures/fig6_cfd_vs_drop_tests.*`; data builder `review/build_validation_indoor.py`.

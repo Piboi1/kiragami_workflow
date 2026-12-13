@@ -93,10 +93,10 @@ for r in rows:
 IC = "#1B7F5C"  # indoor chutes: one colour, a triangle marker, and a text label (never colour alone)
 for r in irows:
     ax.errorbar(r["cfd"], r["drop"], yerr=r["err"], fmt="^", color=IC, ms=9, mfc=IC, mec="white", mew=1.2, capsize=4, lw=1.6, zorder=5)
-ioff = json.load(open(ROOT / "data" / "validation_batch_indoor_label_offsets.json")) if (ROOT / "data" / "validation_batch_indoor_label_offsets.json").exists() else {}
+ioff = {"in78": (-0.014, 0.012), "in25": (-0.014, -0.004), "OV12": (-0.014, 0.010), "uni11": (-0.014, -0.012), "OV18": (-0.014, 0.0), "OV26": (-0.014, 0.0)}
 for r in irows:
-    dx, dy = ioff.get(r["id"], (0.012, 0.012))
-    ax.text(r["cfd"] + dx, r["drop"] + dy, r["id"], fontsize=10, fontweight="semibold", color=IC, va="center")
+    dx, dy = ioff.get(r["id"], (-0.014, 0.0))
+    ax.text(r["cfd"] + dx, r["drop"] + dy, r["id"], fontsize=10, fontweight="semibold", color=IC, va="center", ha="right")
 ax.set_xlim(lim); ax.set_ylim(lim); ax.set_aspect("equal")
 ax.set_xlabel("Simulated Cd (CFD)", fontsize=11, labelpad=6); ax.set_ylabel("Cd equivalent from the drop test", fontsize=11)
 ax.grid(color=LINE, lw=0.6); ax.tick_params(labelsize=10)
@@ -135,7 +135,9 @@ for i, r in enumerate(irows):
     y = y1 - 0.075 - 0.036 * i
     val_row(y, f"{r['id']}  {r['overlap']}", IC, r["cfd"], r["drop"], r["err"], r["e_raw"])
 mean_abs = np.mean([abs(r["e_raw"]) for r in irows])
-fig.text(tx, y1 - 0.075 - 0.036 * len(irows) - 0.03, f"Indoor chutes: mean absolute CFD error {mean_abs:.0f}%", fontsize=10.2, color=FG2, va="center")
+fig.text(tx, y1 - 0.075 - 0.036 * len(irows) - 0.035, f"Indoor chutes: mean absolute CFD error {mean_abs:.0f}%.\n"
+         "The CFD Cd stays at 0.70 to 0.72 while the measured drag falls as\nthe overlap grows: error −4% to +11% up to 12°, then 41% and 55% at 18° and 26°.",
+         fontsize=10.2, color=FG2, va="top", linespacing=1.5)
 fig.text(0.04, 0.062, "Drop Cd = 2mg / (ρ v² A) at terminal speed, with v = timed distance / mean fall time, m = 23.8 g, ρ = 1.196 kg/m³ and A = the CFD reference area of each\n"
          "design. ± is one standard error (indoor chutes with fewer than 5 trials use the pooled indoor sd of 0.032 s). CFD error = CFD Cd / drop Cd − 1. The CFD inlet speed\n"
          "(about 5.2 m/s) differs from the indoor fall speeds (3.4–4.3 m/s); Cd is dimensionless so the comparison stands, but the CFD is rigid and cannot over-open.\n"
