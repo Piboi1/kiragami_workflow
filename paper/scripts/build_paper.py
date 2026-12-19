@@ -56,7 +56,7 @@ def table(caption, rows, widths):
 
 # ---------------- Title block ----------------
 para("Kirigami Parachutes for Model Rocket Recovery: Geometry, Computational Drag Prediction, and Reduced Wind Drift", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=17, bold=True, count=False)
-para("[Author 1], [Author 2], and [Author 3]", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, count=False)
+para("Riley Bartholic, Anirud Senthil, and Saiarchish Mudunuri", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, count=False)
 para("North Carolina School of Science and Mathematics, Durham, NC", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, italic=True, size=11, count=False)
 
 head("Abstract")
