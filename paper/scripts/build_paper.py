@@ -56,7 +56,7 @@ def table(caption, rows, widths):
 
 # ---------------- Title block ----------------
 para("Kirigami Parachutes for Model Rocket Recovery: Geometry, Computational Drag Prediction, and Reduced Wind Drift", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=17, bold=True, count=False)
-para("Riley Bartholic, Anirud Senthil, and Saiarchish Mudunuri", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, count=False)
+para("Riley Bartholic, Saiarchish Mudunuri, and Anirud Senthil", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, count=False)
 para("North Carolina School of Science and Mathematics, Durham, NC", indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, italic=True, size=11, count=False)
 
 head("Abstract")
@@ -134,7 +134,7 @@ head("5. Conclusion and Future Work")
 para("This study showed that kirigami parachutes can be designed systematically for model rocket recovery and that they reduce wind drift relative to conventional parachutes of the same size. An automated pipeline linking a parametric pattern generator to CAD and CFD identified design_0049, whose measured drag coefficient of 0.73 in ballistic nylon matched the prediction of 0.731. Inner cut radius, cuts per ring, and ring overlap significantly changed descent, while ring length did not, and the kirigami canopy drifted about 3.9 times less than a conventional canopy (*p* = 0.008). The CFD's accuracy limit above 12° of overlap and the decline of Cd with load both indicate that canopy deformation governs kirigami parachute drag. Future work will fly the 22 in kirigami parachutes on ARC-scale rockets alongside a conventional parachute to measure in-flight descent rate and landing drift, complete pack-and-deploy durability cycles, and integrate the 20 in kirigami drogue into a Level 2 dual-deployment recovery system.")
 
 head("Acknowledgments")
-para("The authors thank Dr. Love, faculty sponsor and mentor, for guidance throughout this project, for supervising rocket flight testing, and for approving this work. The authors also thank Arnav Joshi, Havah Meitzen, Connor Weiss, and Yatish Grandhe for their help with fabrication, drop testing, and material research.")
+para("The authors thank Dr. Love, faculty sponsor and mentor, for guidance throughout this project, for supervising rocket flight testing, and for approving this work. The authors also thank Yatish Grandhe, Arnav Joshi, Havah Meitzen, and Connor Weiss for their help with fabrication, drop testing, and material research.")
 
 head("References")
 refs = [
